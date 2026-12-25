@@ -1,0 +1,8 @@
+services:
+  app:
+    build: .
+    env_file: .env
+    ports:
+      - "127.0.0.1:8000:8000"       # hanya bisa dibuka dari komputer ini
+    volumes:
+      - ./data:/project/data        # dokumen, indeks, dan catatan pemakaian

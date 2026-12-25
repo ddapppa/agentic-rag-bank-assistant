@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Asisten Dokumen Bank dan Asuransi{% endblock %}
+{% block head %}<script src="{{ url_for('static', path='js/chat.js') }}" defer></script>{% endblock %}
+{% block page %}chat-page{% endblock %}
+
+{% block body %}
+<header class="top">
+  <div>
+    <h1>Asisten Dokumen Bank dan Asuransi</h1>
+    <p>Menjawab dari {{ document_count }} dokumen resmi, lengkap dengan halaman sumbernya.</p>
+  </div>
+  <a href="{{ url_for('monitoring_page') }}">Pemantauan</a>
+</header>
+
+<main class="layout">
+  <section class="chat" aria-label="Percakapan">
+    <ol id="messages" class="messages" aria-live="polite">
+      <li class="message assistant">
+        <p>Tanyakan biaya, syarat, atau manfaat sebuah produk. Contohnya:</p>
+        <ul class="examples">
+          {% for example in examples %}
+          <li><button type="button">{{ example }}</button></li>
+          {% endfor %}
+        </ul>
+        <p class="meta">Setiap pertanyaan dijawab terpisah, jadi selalu sebutkan nama produknya.</p>
+      </li>
+    </ol>
+
+    <form id="ask-form" class="ask">
+      <fieldset class="modes">
+        <legend class="visually-hidden">Cara menjawab</legend>
+        <label><input type="radio" name="mode" value="rag" checked><span><b>RAG</b> cari sekali, lalu jawab</span></label>
+        <label><input type="radio" name="mode" value="agen"><span><b>Agen</b> pilih alat sendiri, lebih lama</span></label>
+      </fieldset>
+      <div class="ask-row">
+        <label class="visually-hidden" for="question">Pertanyaan</label>
+        <textarea id="question" rows="2" maxlength="{{ max_length }}" placeholder="Tulis pertanyaan" required></textarea>
+        <button type="submit">Tanya</button>
+      </div>
+      <p class="notice">Jangan tulis data pribadi: pertanyaan dikirim ke Google Gemini dan dicatat untuk pemantauan. Asisten ini bukan penasihat keuangan.</p>
+    </form>
+  </section>
+
+  <details id="documents" class="documents" open>
+    <summary>Dokumen yang tersedia</summary>
+    {% for name, documents in document_groups.items() %}
+    <h2>{{ name }}</h2>
+    <ul>
+      {% for document in documents %}
+      <li><a href="{{ document.url }}" target="_blank" rel="noopener">{{ document.judul }}</a></li>
+      {% endfor %}
+    </ul>
+    {% endfor %}
+  </details>
+</main>
+{% endblock %}

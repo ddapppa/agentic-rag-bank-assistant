@@ -1,0 +1,6 @@
+# Tambahan untuk tes, notebook, dan lembar pemeriksaan soal
+-r requirements.txt
+pytest==9.2.0
+matplotlib==3.11.2
+ipykernel==7.4.0
+openpyxl==3.1.5

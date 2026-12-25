@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Pemantauan{% endblock %}
+{% block page %}monitoring-page{% endblock %}
+
+{% block body %}
+<header class="top">
+  <div>
+    <h1>Pemantauan</h1>
+    <p>Waktu jawab, alat yang dipakai, dan pertanyaan yang ditolak.</p>
+  </div>
+  <a href="{{ url_for('chat_page') }}">Kembali ke chat</a>
+</header>
+
+<main>
+  {% if summary.total.pertanyaan == 0 %}
+  <p>Belum ada pertanyaan yang tercatat.</p>
+  {% else %}
+  <dl class="tiles">
+    <div><dt>Pertanyaan</dt><dd>{{ summary.total.pertanyaan }}</dd></div>
+    <div><dt>Ditolak</dt><dd>{{ summary.total.ditolak }}</dd></div>
+    <div><dt>Gagal</dt><dd>{{ summary.total.gagal }}</dd></div>
+    <div><dt>Waktu jawab, median</dt><dd>{{ summary.total.detik_median|number(1) }} <small>detik</small></dd></div>
+  </dl>
+
+  <h2>Per cara menjawab</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Cara</th><th>Pertanyaan</th><th>Ditolak</th><th>Gagal</th><th>Median (detik)</th>
+          <th>Persentil ke-95 (detik)</th><th>Panggilan LLM, rata-rata</th><th>Token, rata-rata</th></tr>
+      </thead>
+      <tbody>
+        {% for mode, row in summary.per_mode.items() %}
+        <tr><th>{{ {"rag": "RAG", "agen": "Agen"}[mode] }}</th><td>{{ row.pertanyaan }}</td><td>{{ row.ditolak }}</td>
+          <td>{{ row.gagal }}</td><td>{{ row.detik_median|number(1) }}</td><td>{{ row.detik_p95|number(1) }}</td>
+          <td>{{ row.panggilan_llm|number(1) }}</td><td>{{ row.token|number }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Alat yang dipakai agen</h2>
+  {% if summary.alat %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Alat</th><th>Berapa kali</th></tr></thead>
+      <tbody>
+        {% for name, count in summary.alat.items() %}
+        <tr><th>{{ step_names.get(name, name) }}</th><td>{{ count }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p>Agen belum pernah dipakai.</p>
+  {% endif %}
+
+  <h2>Pertanyaan yang ditolak, terbaru lebih dulu</h2>
+  {% if summary.pertanyaan_ditolak %}
+  <div class="table-wrap">
+    <table class="questions">
+      <thead><tr><th>Waktu</th><th>Cara</th><th>Pertanyaan</th></tr></thead>
+      <tbody>
+        {% for row in summary.pertanyaan_ditolak %}
+        <tr><td>{{ row.waktu|local_time }}</td><td>{{ {"rag": "RAG", "agen": "Agen"}[row.mode] }}</td><td>{{ row.pertanyaan }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p>Belum ada yang ditolak.</p>
+  {% endif %}
+  {% endif %}
+</main>
+{% endblock %}

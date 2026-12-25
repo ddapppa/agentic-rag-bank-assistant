@@ -1,0 +1,34 @@
+"""Ukuran ketepatan pencarian dokumen dan sitasi."""
+
+from src.chunks import Chunk
+from src.questions import parse_quotes, parse_sources
+
+
+def required_pages(question) -> list[tuple[str, set[int]]]:
+    """Halaman yang harus ditemukan: (dokumen, halaman-halaman yang sama-sama membuktikan)."""
+    others = parse_sources(question.sumber_lain)
+    return [(doc_id, {page} | {p for d, p in others if d == doc_id})
+            for doc_id, page in parse_sources(question.sumber)]
+
+
+def score_retrieval(question, chunks: list[Chunk]) -> dict[str, bool]:
+    """Menilai hasil pencarian satu soal. Soal perbandingan baru dianggap lolos kalau SEMUA dokumennya ditemukan."""
+    needed = required_pages(question)
+    found_docs = {chunk.doc_id for chunk in chunks}
+    found_pages = {(chunk.doc_id, chunk.halaman) for chunk in chunks}
+    # Kalimat yang sama di dokumen produk lain tidak dihitung sebagai bukti.
+    needed_docs = {doc_id for doc_id, _ in needed}
+    texts = [" ".join(chunk.teks.split()).lower() for chunk in chunks if chunk.doc_id in needed_docs]
+    return {
+        "dokumen_benar": all(doc_id in found_docs for doc_id, _ in needed),
+        "halaman_benar": all(any((doc_id, page) in found_pages for page in pages) for doc_id, pages in needed),
+        "kutipan_ada": all(any(quote.lower() in text for text in texts) for quote in parse_quotes(question.bukti)),
+    }
+
+
+def citation_correct(question, cited: list[tuple[str, int]]) -> bool:
+    """Setiap dokumen yang diperlukan disebut dengan halaman yang benar, dan tidak ada halaman salah yang ikut disebut."""
+    needed = required_pages(question)
+    allowed = {(doc_id, page) for doc_id, pages in needed for page in pages}
+    complete = all(any((doc_id, page) in cited for page in pages) for doc_id, pages in needed)
+    return complete and set(cited) <= allowed

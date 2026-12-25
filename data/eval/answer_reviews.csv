@@ -1,0 +1,7 @@
+id,benar,alasan,diperiksa_oleh,jawaban_sistem
+Q44,False,"Hanya mengulang aturan 1% dan batas Rp100.000, tidak menyebut berapa dendanya.",AI (Claude),"Denda keterlambatan adalah 1% dari total tagihan dan tidak melebihi Rp100.000,-."
+Q38,False,"Masa leluasa Allianz disebut tanpa angkanya, jadi perbandingannya tidak lengkap.",AI (Claude),"Masa leluasa (grace period) untuk Chubb Life Proteksi Sehat adalah 31 hari kalender terhitung sejak Tanggal Jatuh Tempo pembayaran Premi, Allianz eAZyHealth memiliki masa leluasa (grace period), dan Hanwha Life Hanwha Premier Health Care adalah 30 hari kalender sejak tanggal jatuh tempo pembayaran premi."
+Q05,False,Keliru membatasi denda pada kartu (A) dan (G). Catatan itu milik biaya tarik tunai di kolom sebelahnya.,AI (Claude),"Denda keterlambatan Kartu Kredit BCA adalah 1% dari total tagihan dan tidak melebihi Rp100.000,- (khusus untuk jenis kartu A & G)."
+Q44,False,"Tidak menyebut dendanya, dan keliru memakai aturan tarik tunai 4% untuk jenis kartu lain.",AI (Claude),"Denda keterlambatan Kartu Kredit BCA tergantung pada jenis kartu yang Anda miliki:
+- Untuk jenis kartu (A) & (G): Denda keterlambatan sebesar 1% dari total tagihan dan tidak melebihi Rp100.000,-.
+- Untuk jenis kartu lainnya (seperti tarikan/transaksi tertentu): 4% dari nominal tarikan atau minimum Rp40.000 (mana yang lebih besar)."

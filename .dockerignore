@@ -1,0 +1,8 @@
+# Hanya berkas di bawah ini yang boleh masuk ke image. Kunci API dan PDF tidak akan pernah ikut.
+*
+!requirements.txt
+!src
+!app
+!scripts
+!data/documents.csv
+**/__pycache__

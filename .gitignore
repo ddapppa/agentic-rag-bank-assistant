@@ -1,0 +1,30 @@
+# ============================================
+# DOKUMEN (hak cipta milik penerbit; unduh dengan scripts/download_documents.py)
+# ============================================
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/eval/*.xlsx
+
+# ============================================
+# KUNCI API
+# ============================================
+.env
+
+# ============================================
+# PYTHON & EDITOR
+# ============================================
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+venv/
+.vscode/
+.DS_Store
+*.log
+
+# ============================================
+# BAHAN LINKEDIN (tidak untuk publik)
+# ============================================
+docs/linkedin/

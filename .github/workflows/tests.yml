@@ -1,0 +1,62 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Refusal tests
+        # LLM-nya tiruan dan sengaja menjawab tanpa bukti. Program tidak boleh meloloskannya.
+        run: pytest -v -m refusal
+      - name: All tests
+        run: pytest -q
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Prepare a made-up document
+        # PDF asli tidak disimpan di repo, dan kunci API tidak dibutuhkan untuk menyalakan aplikasi.
+        run: |
+          mkdir -p data/processed
+          echo '{"doc_id": "bca-tahapan", "halaman": 1, "teks": "Dokumen karangan untuk uji otomatis. Biaya contoh Rp1.000 per bulan."}' > data/processed/pages.jsonl
+          chmod -R a+rwX data
+          echo "GEMINI_API_KEY=bukan-kunci-asli" > .env
+      - name: Build the image and the search index
+        run: |
+          docker compose build
+          docker compose run --rm app python scripts/build_index.py --versi improved
+      - name: Start the app
+        run: |
+          docker compose up --detach
+          curl --fail --silent --retry 60 --retry-delay 2 --retry-all-errors http://127.0.0.1:8000/health
+      - name: Check the pages and the error message
+        # Kunci palsu ditolak Google, jadi aplikasi harus menjawab dengan pesan yang jelas, bukan macet.
+        run: |
+          curl --fail --silent http://127.0.0.1:8000/ | grep "Asisten Dokumen"
+          curl --silent --max-time 120 --json '{"pertanyaan": "Berapa biaya contohnya?"}' \
+            --write-out '\n%{http_code}\n' http://127.0.0.1:8000/api/ask | tee jawaban.txt
+          grep "Gemini tidak memberi jawaban" jawaban.txt
+          grep "^503$" jawaban.txt
+          curl --fail --silent http://127.0.0.1:8000/monitoring | grep "Pemantauan"
+      - name: Show the app log
+        if: failure()
+        run: docker compose logs
