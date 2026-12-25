@@ -3,8 +3,10 @@
 import json
 import re
 import threading
+from collections import Counter, defaultdict
 from dataclasses import asdict, dataclass
 from functools import cache
+from itertools import groupby
 from pathlib import Path
 from typing import Protocol
 
@@ -17,7 +19,9 @@ from src import config
 from src.chunks import Chunk, build_chunks, join_chunks
 from src.documents import load_documents, load_pages
 
-RRF_CONSTANT = 60      # nilai baku untuk penggabungan peringkat
+RRF_CONSTANT = 60       # nilai baku untuk penggabungan peringkat
+COMMON_IN = 4           # kata yang ada di lebih dari sekian dokumen terlalu umum untuk mengenali produk
+MAX_READING = 75_000    # batas panjang dokumen yang dibaca utuh, dalam huruf (kira-kira 20 ribu token)
 
 
 @dataclass(frozen=True)
@@ -140,6 +144,52 @@ class JoiningRetriever:
         return sorted(passages, key=lambda passage: -passage.skor)
 
 
+class ProductNames:
+    """Mengenali dokumen yang nama perusahaan atau produknya disebut di pertanyaan, tanpa LLM."""
+
+    def __init__(self, chunks: list[Chunk]):
+        self.titles = {chunk.doc_id: set(tokenize(chunk.judul)) for chunk in chunks}
+        vocabulary = defaultdict(set)
+        for chunk in chunks:
+            vocabulary[chunk.doc_id].update(tokenize(chunk.teks_cari))
+        documents_with = Counter(word for words in vocabulary.values() for word in words)
+        self.distinctive = {word for title in self.titles.values() for word in title
+                            if len(word) > 2 and documents_with[word] <= COMMON_IN}
+
+    def find(self, question: str) -> list[str]:
+        """Dokumen yang paling cocok dengan nama di pertanyaan.
+
+        "Kartu Kredit BCA" cocok dengan semua dokumen BCA, tetapi yang dipilih hanya dokumen kartu kreditnya, karena kata
+        yang cocok di dokumen BCA lain hanya sebagian dari itu.
+        """
+        words = set(tokenize(question))
+        matches = {doc_id: title & words for doc_id, title in self.titles.items() if title & words & self.distinctive}
+        return [doc_id for doc_id, found in matches.items() if not any(found < other for other in matches.values())]
+
+
+class WholeDocumentRetriever:
+    """Memberikan seluruh isi dokumen yang produknya disebut di pertanyaan, satu kutipan per halaman.
+
+    Dokumennya pendek (2 sampai 13 halaman), jadi tidak perlu ditebak bagian mana yang memuat jawabannya. Kalau tidak ada
+    produk yang disebut, atau dokumennya terlalu banyak untuk dibaca semua, dipakai pencarian biasa.
+    """
+
+    def __init__(self, retriever: Retriever, chunks: list[Chunk]):
+        self.retriever = retriever
+        self.names = ProductNames(chunks)
+        self.pages = defaultdict(list)
+        for (doc_id, _), page in groupby(chunks, key=lambda chunk: (chunk.doc_id, chunk.halaman)):
+            self.pages[doc_id].append(join_chunks(list(page)))
+
+    def search(self, question: str, k: int, doc_ids: set[str] | None = None) -> list[SearchResult]:
+        """k hanya dipakai kalau yang berjalan pencarian biasa."""
+        named = [doc_id for doc_id in self.names.find(question) if doc_ids is None or doc_id in doc_ids]
+        pages = [page for doc_id in named for page in self.pages[doc_id]]
+        if pages and sum(len(page.teks) for page in pages) <= MAX_READING:
+            return [SearchResult(page, 1.0) for page in pages]
+        return self.retriever.search(question, k, set(named) or doc_ids)
+
+
 def neighbor_runs(chunks: list[Chunk], positions: list[int]) -> list[list[int]]:
     """Mengelompokkan posisi yang bersebelahan di halaman yang sama. Celah satu potongan ikut diisi."""
     runs: list[list[int]] = []
@@ -182,7 +232,7 @@ def document_titles() -> dict[str, str]:
 
 def build_index(version: config.SearchVersion, embedder: Embedder) -> DenseIndex:
     titles = document_titles() if version.product_name else None
-    chunks = build_chunks(load_pages(), version.chunk_size, version.chunk_overlap, titles)
+    chunks = build_chunks(load_pages(version.layout), version.chunk_size, version.chunk_overlap, titles)
     return DenseIndex(chunks, embedder.encode_passages([chunk.teks_cari for chunk in chunks]))
 
 
@@ -194,4 +244,6 @@ def load_retriever(version: config.SearchVersion) -> Retriever:
         raise MissingIndexError(f"Indeks {version.name} belum ada. Jalankan: python scripts/build_index.py --versi {version.name}")
     index = DenseIndex.load(folder)
     retriever = (HybridRetriever if version.hybrid else DenseRetriever)(Embedder(), index)
-    return JoiningRetriever(retriever, index.chunks) if version.join_neighbors else retriever
+    if version.join_neighbors:
+        retriever = JoiningRetriever(retriever, index.chunks)
+    return WholeDocumentRetriever(retriever, index.chunks) if version.whole_documents else retriever

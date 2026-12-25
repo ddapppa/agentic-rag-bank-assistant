@@ -16,6 +16,7 @@ import pdfplumber
 import requests
 
 from src import config
+from src.layout import Box, arrange_text
 
 HEADERS = {"User-Agent": "Mozilla/5.0"}
 TIMEOUT_SECONDS = 60
@@ -100,11 +101,44 @@ def _page_text(page) -> str:
     return decode_cid(text).strip()
 
 
+def _is_white_box(obj: dict) -> bool:
+    """Kotak latar berwarna putih. Tidak terlihat di halaman, jadi tepinya bukan garis tabel."""
+    if obj["object_type"] != "rect" or not obj["fill"] or obj["stroke"]:
+        return False
+    color = obj["non_stroking_color"]
+    color = tuple(color) if isinstance(color, (list, tuple)) else (color,)
+    if len(color) == 4:     # CMYK: nol berarti tanpa tinta
+        return not any(color)
+    return all(value is not None and value >= 0.99 for value in color)
+
+
+def _table_boxes(page) -> list[Box]:
+    boxes = []
+    for table in page.find_tables():
+        rows = tuple(tuple(Box(x0, x1, top, bottom) for x0, top, x1, bottom in filter(None, row.cells)) for row in table.rows)
+        if max(map(len, rows)) >= 2:        # kotak yang tidak bersekat hanya bingkai, isinya dibaca seperti teks biasa
+            x0, top, x1, bottom = table.bbox
+            boxes.append(Box(x0, x1, top, bottom, rows=rows))
+    return boxes
+
+
+def _layout_text(page) -> str:
+    """Teks halaman yang disusun per sel tabel dan per kolom, supaya label tidak terpisah dari nilainya."""
+    page = visible_part(page).filter(lambda obj: not _is_white_box(obj))
+    words = [Box(word["x0"], word["x1"], word["top"], word["bottom"], decode_cid(word["text"]))
+             for word in page.extract_words(x_tolerance_ratio=X_TOLERANCE_RATIO)]
+    colored = [Box(rect["x0"], rect["x1"], rect["top"], rect["bottom"]) for rect in page.rects if rect["fill"]]
+    return arrange_text(words, _table_boxes(page), colored)
+
+
 def read_pages(doc_id: str) -> list[dict]:
-    """Membaca teks satu PDF. Nomor halaman dimulai dari 1, sama seperti di pembaca PDF."""
+    """Membaca teks satu PDF. Nomor halaman dimulai dari 1, sama seperti di pembaca PDF.
+
+    teks ditulis baris demi baris seperti pembaca PDF biasa, teks_layout disusun per sel tabel dan per kolom.
+    """
     with pdfplumber.open(pdf_path(doc_id)) as pdf:
         return [
-            {"doc_id": doc_id, "halaman": number, "teks": _page_text(page)}
+            {"doc_id": doc_id, "halaman": number, "teks": _page_text(page), "teks_layout": _layout_text(page)}
             for number, page in enumerate(pdf.pages, start=1)
         ]
 
@@ -115,5 +149,7 @@ def save_pages(pages: list[dict]) -> None:
     config.PAGES_JSONL.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def load_pages() -> pd.DataFrame:
-    return pd.read_json(config.PAGES_JSONL, lines=True)
+def load_pages(layout: bool = False) -> pd.DataFrame:
+    """Isi semua halaman. layout memilih teks yang disusun per sel tabel dan per kolom."""
+    pages = pd.read_json(config.PAGES_JSONL, lines=True)
+    return pages.assign(teks=pages["teks_layout"]) if layout else pages

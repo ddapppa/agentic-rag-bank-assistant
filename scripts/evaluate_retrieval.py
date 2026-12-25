@@ -34,12 +34,13 @@ def timed_search(retriever: Retriever, question: str, k: int) -> tuple[list[Chun
 
 
 def main(version: config.SearchVersion, everyday: bool, new: bool) -> None:
-    questions = load_questions(everyday, new)
+    questions = load_questions(everyday, new, version.layout)
     questions = questions[questions["tipe"] != "tidak_ada_jawaban"]
     retriever = load_retriever(version)
     retriever.search("pemanasan", 1)  # pencarian pertama selalu lebih lambat, jadi tidak ikut diukur
 
-    k_values = sorted({*K_VALUES, version.top_k})
+    # Dokumen utuh tidak bergantung pada jumlah potongan, jadi cukup diukur sekali.
+    k_values = [version.top_k] if version.whole_documents else sorted({*K_VALUES, version.top_k})
     rows = []
     for question in questions.itertuples():
         longest, milliseconds = timed_search(retriever, question.pertanyaan, max(k_values))

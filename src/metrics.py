@@ -18,7 +18,7 @@ def score_retrieval(question, chunks: list[Chunk]) -> dict[str, bool]:
     found_pages = {(chunk.doc_id, chunk.halaman) for chunk in chunks}
     # Kalimat yang sama di dokumen produk lain tidak dihitung sebagai bukti.
     needed_docs = {doc_id for doc_id, _ in needed}
-    texts = [" ".join(chunk.teks.split()).lower() for chunk in chunks if chunk.doc_id in needed_docs]
+    texts = [" ".join(chunk.teks.replace(" | ", " ").split()).lower() for chunk in chunks if chunk.doc_id in needed_docs]
     return {
         "dokumen_benar": all(doc_id in found_docs for doc_id, _ in needed),
         "halaman_benar": all(any((doc_id, page) in found_pages for page in pages) for doc_id, pages in needed),

@@ -11,11 +11,13 @@ from src.documents import X_TOLERANCE_RATIO, visible_part
 QUOTE_SEPARATOR = " | "
 
 
-def load_questions(everyday: bool = False, new: bool = False) -> pd.DataFrame:
+def load_questions(everyday: bool = False, new: bool = False, layout: bool = False) -> pd.DataFrame:
     """Membaca soal. Kolom kosong menjadi teks kosong, bukan NaN.
 
     everyday mengganti teks pertanyaannya dengan versi bahasa sehari-hari. Kunci dan buktinya tetap sama.
     new membaca 60 soal lain (N01-N60) yang dikunci sebelum pencarian versi "joined" diukur.
+    layout menyesuaikan kutipan bukti dengan teks yang disusun per sel tabel dan per kolom. Faktanya sama, tetapi
+    kutipan lama kadang tercampur kata dari kolom sebelahnya.
     """
     if everyday and new:
         raise ValueError("Soal baru sudah ditulis dalam bahasa sehari-hari, jadi tidak punya versi everyday")
@@ -26,6 +28,9 @@ def load_questions(everyday: bool = False, new: bool = False) -> pd.DataFrame:
     if everyday:
         wording = pd.read_csv(config.EVERYDAY_QUESTIONS_CSV, dtype=str).set_index("id")["pertanyaan"]
         questions["pertanyaan"] = [wording[question_id] for question_id in questions["id"]]
+    if layout:
+        evidence = pd.read_csv(config.LAYOUT_EVIDENCE_CSV, dtype=str).set_index("id")["bukti"]
+        questions["bukti"] = [evidence.get(row.id, row.bukti) for row in questions.itertuples()]
     return questions
 
 

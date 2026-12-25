@@ -28,7 +28,7 @@ from src.metrics import citation_correct, score_retrieval  # noqa: E402
 from src.questions import load_questions  # noqa: E402
 from src.numeric import unsupported_numbers  # noqa: E402
 from src.scoring import matches_key  # noqa: E402
-from src.systems import SYSTEMS, load_system  # noqa: E402
+from src.systems import SYSTEMS, load_system, search_version  # noqa: E402
 
 
 def score_answer(question, answer: Answer) -> dict:
@@ -88,7 +88,7 @@ def summarize(detail: pd.DataFrame, model: str) -> pd.DataFrame:
 
 
 def main(name: str, chosen: list[str] | None, everyday: bool, new: bool) -> None:
-    questions = load_questions(everyday, new)
+    questions = load_questions(everyday, new, layout=search_version(name).layout)
     if chosen:
         questions = questions[questions["id"].isin(chosen)]
     try:
