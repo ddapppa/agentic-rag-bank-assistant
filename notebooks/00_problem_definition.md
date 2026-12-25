@@ -48,6 +48,11 @@ Karena disusun sambil membaca dokumennya, kata-kata soal ini mirip isi dokumen. 
 sistem juga paham bahasa sehari-hari, semua soal ditulis ulang di `data/eval/questions_everyday.csv`
 dengan jawaban dan bukti yang sama. Versi ini dibuat belakangan, tetapi selesai sebelum diukur.
 
+Cara menilai soal bahasa sehari-hari ditetapkan sebelum jawabannya diminta: RAG terbaik (nomor 3 di
+bawah) dan agen terakhir (nomor 5) menjawab semua soalnya satu kali. Yang dibandingkan adalah jumlah
+jawaban benar dari 48 soal, dengan uji McNemar untuk melihat apakah selisihnya bisa jadi kebetulan.
+Perintah, alat, dan pencariannya tidak diubah.
+
 Soal disusun dan diperiksa ulang oleh AI (Claude) dengan membaca halaman PDF-nya, **belum diperiksa
 manusia**. Hasil, nama pemeriksa, dan catatannya ada di kolom `status_cek`, `diperiksa_oleh`, dan
 `komentar_cek`. Karena pembuat dan pemeriksanya sama, kesalahan yang sama bisa lolos dua kali.
