@@ -1,0 +1,301 @@
+id,tipe,k,dokumen_benar,halaman_benar,kutipan_ada,huruf,milidetik,ditemukan
+N01,fakta,1,True,True,True,395,17.8,jtrust-kpr:3
+N01,fakta,3,True,True,True,1143,17.5,jtrust-kpr:3; jtrust-kpr:11; jtrust-kpr:2
+N01,fakta,5,True,True,True,1818,19.8,jtrust-kpr:3; jtrust-kpr:11; jtrust-kpr:2; jtrust-kpr:5
+N01,fakta,10,True,True,True,3503,17.5,jtrust-kpr:3; jtrust-kpr:11; jtrust-kpr:2; jtrust-kpr:5; jtrust-kpr:6; jtrust-kpr:9
+N01,fakta,20,True,True,True,6535,18.8,jtrust-kpr:3; jtrust-kpr:11; jtrust-kpr:2; jtrust-kpr:5; jtrust-kpr:6; jtrust-kpr:9; jtrust-kpr:1; jtrust-kpr:7; jtrust-kpr:12; jtrust-kpr:4; jtrust-kpr:10
+N01,fakta,40,True,True,True,13398,18.2,jtrust-kpr:3; jtrust-kpr:11; jtrust-kpr:2; jtrust-kpr:5; jtrust-kpr:6; jtrust-kpr:9; jtrust-kpr:1; jtrust-kpr:7; jtrust-kpr:12; jtrust-kpr:4; jtrust-kpr:10; jtrust-kpr:5; jtrust-kpr:12; jtrust-kpr:8; jtrust-kpr:8; chubb-eaziguard:1
+N02,fakta,1,True,False,False,379,20.3,jtrust-kpr:1
+N02,fakta,3,True,False,False,1366,20.6,jtrust-kpr:1; jtrust-kpr:5
+N02,fakta,5,True,False,False,2133,17.2,jtrust-kpr:1; jtrust-kpr:5; jtrust-kpr:11; jtrust-kpr:7
+N02,fakta,10,True,True,True,4129,17.3,jtrust-kpr:1; jtrust-kpr:5; jtrust-kpr:11; jtrust-kpr:7; jtrust-kpr:2; jtrust-kpr:6
+N02,fakta,20,True,True,True,7474,21.5,jtrust-kpr:1; jtrust-kpr:5; jtrust-kpr:11; jtrust-kpr:7; jtrust-kpr:2; jtrust-kpr:6; jtrust-kpr:4; jtrust-kpr:10; jtrust-kpr:12; jtrust-kpr:3
+N02,fakta,40,True,True,True,13547,21.1,jtrust-kpr:1; jtrust-kpr:5; jtrust-kpr:11; jtrust-kpr:7; jtrust-kpr:2; jtrust-kpr:6; jtrust-kpr:4; jtrust-kpr:10; jtrust-kpr:12; jtrust-kpr:3; jtrust-kpr:9; shinhan-kpr:2; jtrust-kpr:3
+N03,fakta,1,True,False,False,326,16.9,ocbc-kpr-kendali:2
+N03,fakta,3,True,True,False,1020,19.3,ocbc-kpr-kendali:2; ocbc-kpr-kendali:1
+N03,fakta,5,True,True,False,1413,16.8,ocbc-kpr-kendali:2; ocbc-kpr-kendali:1; ocbc-kpr-kendali:1; ocbc-kpr-kendali:2
+N03,fakta,10,True,True,True,3580,16.9,ocbc-kpr-kendali:2; ocbc-kpr-kendali:1; ocbc-kpr-kendali:1; ocbc-kpr-kendali:2; ocbc-kpr-kendali:1; ocbc-kpr-kendali:2
+N03,fakta,20,True,True,True,7079,16.6,ocbc-kpr-kendali:2; ocbc-kpr-kendali:1; ocbc-kpr-kendali:1; ocbc-kpr-kendali:1
+N03,fakta,40,True,True,True,12900,17.4,ocbc-kpr-kendali:2; ocbc-kpr-kendali:1; shinhan-kpr:2; jtrust-kpr:2; bca-kartu-kredit:2; shinhan-kpr:3; jtrust-kpr:4; jtrust-kpr:5; cimb-mc-world:1; bca-kartu-kredit:1; bca-kartu-kredit:1
+N04,fakta,1,True,False,False,362,16.3,shinhan-kpr:3
+N04,fakta,3,True,True,True,1072,17.1,shinhan-kpr:3; shinhan-kpr:1
+N04,fakta,5,True,True,True,2036,18.5,shinhan-kpr:3; shinhan-kpr:1; shinhan-kpr:3
+N04,fakta,10,True,True,True,4080,16.6,shinhan-kpr:3; shinhan-kpr:1; shinhan-kpr:3; shinhan-kpr:2; shinhan-kpr:4
+N04,fakta,20,True,True,True,6351,18.6,shinhan-kpr:3; shinhan-kpr:1; shinhan-kpr:3; shinhan-kpr:2; shinhan-kpr:4; ocbc-kpr-kendali:2; jtrust-kpr:2
+N04,fakta,40,True,True,True,13036,20.5,shinhan-kpr:3; shinhan-kpr:1; shinhan-kpr:2; shinhan-kpr:4; ocbc-kpr-kendali:2; jtrust-kpr:2; ocbc-kpr-kendali:2; jtrust-kpr:3; ocbc-kpr-kendali:1; jtrust-kpr:4; raya-tabungan-kerjasama:4; jtrust-kpr:10; raya-tabungan-raya:4
+N05,fakta,1,True,True,True,337,16.1,bca-deposito:2
+N05,fakta,3,True,True,True,919,20.3,bca-deposito:2; bca-deposito:1
+N05,fakta,5,True,True,True,1615,17.9,bca-deposito:2; bca-deposito:1; bca-deposito:1
+N05,fakta,10,True,True,True,3334,19.2,bca-deposito:2; bca-deposito:1; bca-deposito:2
+N05,fakta,20,True,True,True,6490,20.8,bca-deposito:2; bca-deposito:1; bca-kartu-kredit:3; bca-kartu-kredit:1; bca-kartu-kredit:2
+N05,fakta,40,True,True,True,14369,21.0,bca-deposito:2; bca-deposito:1; bca-kartu-kredit:3; bca-kartu-kredit:1; bca-kartu-kredit:2; bca-tahapan:2; bca-kartu-kredit:1; bca-tahapan:1; bca-kartu-kredit:2; allianz-optimall:3; bcainsurance-kendaraan:5; bcainsurance-kendaraan:6
+N06,fakta,1,True,True,False,374,16.4,bca-kartu-kredit:2
+N06,fakta,3,True,True,False,1090,15.8,bca-kartu-kredit:2; bca-kartu-kredit:1; bca-kartu-kredit:2
+N06,fakta,5,True,True,False,2459,18.6,bca-kartu-kredit:2; bca-kartu-kredit:1
+N06,fakta,10,True,True,False,4380,19.3,bca-kartu-kredit:2; bca-kartu-kredit:1
+N06,fakta,20,True,True,True,6688,17.4,bca-kartu-kredit:2; bca-kartu-kredit:1
+N06,fakta,40,True,True,True,13358,16.2,bca-kartu-kredit:2; bca-kartu-kredit:1; bca-kartu-kredit:3; cimb-mc-gold:1; cimb-mc-world:1; bcainsurance-kendaraan:5; bca-tahapan:1; raya-tabungan-kerjasama:1
+N07,fakta,1,True,True,True,390,17.3,bca-kartu-kredit:1
+N07,fakta,3,True,True,True,1040,19.5,bca-kartu-kredit:1; bca-kartu-kredit:2
+N07,fakta,5,True,True,True,1994,17.3,bca-kartu-kredit:1; bca-kartu-kredit:2
+N07,fakta,10,True,True,True,3751,16.2,bca-kartu-kredit:1; bca-kartu-kredit:2
+N07,fakta,20,True,True,True,7070,16.7,bca-kartu-kredit:1; bca-kartu-kredit:2; bca-kartu-kredit:2; bca-tahapan:1; bca-kartu-kredit:3
+N07,fakta,40,True,True,True,13184,16.3,bca-kartu-kredit:1; bca-kartu-kredit:2; bca-tahapan:1; bca-kartu-kredit:3; chubb-proteksi-sehat:9; chubb-prime-term:12; bca-tahapan:1; cimb-mc-world:1; bcainsurance-kendaraan:5; cimb-mc-gold:1; bcainsurance-kendaraan:4; cimb-mc-world:1
+N08,fakta,1,True,True,True,361,17.0,bca-kartu-kredit:1
+N08,fakta,3,True,True,True,1008,15.6,bca-kartu-kredit:1; bca-kartu-kredit:1
+N08,fakta,5,True,True,True,1705,16.3,bca-kartu-kredit:1; bca-kartu-kredit:1; bca-kartu-kredit:2
+N08,fakta,10,True,True,True,3952,17.3,bca-kartu-kredit:1; bca-kartu-kredit:2; bca-kartu-kredit:2
+N08,fakta,20,True,True,True,7160,15.3,bca-kartu-kredit:1; bca-kartu-kredit:2; bca-kartu-kredit:2; bca-kartu-kredit:3; cimb-mc-gold:1
+N08,fakta,40,True,True,True,13600,18.4,bca-kartu-kredit:1; bca-kartu-kredit:2; bca-kartu-kredit:3; cimb-mc-gold:1; bca-deposito:1; bca-deposito:1; cimb-mc-gold:1; bca-tahapan:1; cimb-mc-world:1; cimb-mc-gold:1; bca-tahapan:1; cimb-mc-world:1; cimb-mc-world:1; raya-tabungan-kerjasama:1
+N09,fakta,1,True,True,False,271,15.9,cimb-mc-gold:1
+N09,fakta,3,True,True,False,996,16.0,cimb-mc-gold:1; cimb-mc-gold:2
+N09,fakta,5,True,True,True,2042,16.9,cimb-mc-gold:1; cimb-mc-gold:2; cimb-mc-gold:1
+N09,fakta,10,True,True,True,4236,16.5,cimb-mc-gold:1; cimb-mc-gold:2
+N09,fakta,20,True,True,True,8214,16.5,cimb-mc-gold:1; cimb-mc-gold:2; cimb-mc-world:1; cimb-mc-world:2
+N09,fakta,40,True,True,True,13784,16.7,cimb-mc-gold:1; cimb-mc-gold:2; cimb-mc-world:1; cimb-mc-world:2
+N10,fakta,1,True,False,False,316,16.9,cimb-mc-gold:2
+N10,fakta,3,True,True,True,1012,16.7,cimb-mc-gold:2; cimb-mc-gold:1; cimb-mc-gold:1
+N10,fakta,5,True,True,True,2040,16.7,cimb-mc-gold:2; cimb-mc-gold:1; cimb-mc-gold:1
+N10,fakta,10,True,True,True,4020,18.7,cimb-mc-gold:2; cimb-mc-gold:1; cimb-mc-gold:1; cimb-mc-gold:2; cimb-mc-gold:1; cimb-mc-gold:2
+N10,fakta,20,True,True,True,7847,19.9,cimb-mc-gold:2; cimb-mc-gold:1; cimb-mc-gold:2; cimb-mc-world:1; cimb-mc-world:1
+N10,fakta,40,True,True,True,14063,16.7,cimb-mc-gold:2; cimb-mc-gold:1; cimb-mc-world:1; cimb-mc-world:1; cimb-mc-world:2; cimb-mc-world:2; cimb-mc-world:2
+N11,fakta,1,True,True,True,352,19.9,cimb-mc-world:1
+N11,fakta,3,True,True,True,1076,17.5,cimb-mc-world:1; cimb-mc-world:2; cimb-mc-gold:1
+N11,fakta,5,True,True,True,1762,21.5,cimb-mc-world:1; cimb-mc-world:2; cimb-mc-gold:1; cimb-mc-world:1; cimb-mc-gold:2
+N11,fakta,10,True,True,True,4442,18.8,cimb-mc-world:1; cimb-mc-world:2; cimb-mc-gold:1; cimb-mc-gold:2; cimb-mc-gold:1
+N11,fakta,20,True,True,True,8184,17.7,cimb-mc-world:1; cimb-mc-world:2; cimb-mc-gold:1; cimb-mc-gold:2; cimb-mc-gold:1; cimb-mc-world:1; cimb-mc-gold:1; cimb-mc-world:2
+N11,fakta,40,True,True,True,14220,19.7,cimb-mc-world:1; cimb-mc-world:2; cimb-mc-gold:1; cimb-mc-gold:2; cimb-mc-world:2; cimb-mc-gold:2
+N12,fakta,1,True,True,True,340,18.8,cimb-mc-world:1
+N12,fakta,3,True,True,True,1272,19.7,cimb-mc-world:1; cimb-mc-world:1
+N12,fakta,5,True,True,True,1909,20.1,cimb-mc-world:1; cimb-mc-world:1; cimb-mc-world:1
+N12,fakta,10,True,True,True,4085,17.4,cimb-mc-world:1; cimb-mc-world:1; cimb-mc-world:1; cimb-mc-world:2; cimb-mc-world:2
+N12,fakta,20,True,True,True,8539,15.6,cimb-mc-world:1; cimb-mc-world:2; cimb-mc-gold:1; cimb-mc-gold:1; cimb-mc-world:2
+N12,fakta,40,True,True,True,13958,16.1,cimb-mc-world:1; cimb-mc-world:2; cimb-mc-gold:1; cimb-mc-gold:2; cimb-mc-gold:2
+N13,fakta,1,True,True,False,390,18.9,bca-tahapan:1
+N13,fakta,3,True,True,True,1383,20.3,bca-tahapan:1
+N13,fakta,5,True,True,True,1765,18.5,bca-tahapan:1; bca-tahapan:2
+N13,fakta,10,True,True,True,3340,19.6,bca-tahapan:1; bca-tahapan:2; bca-kartu-kredit:2
+N13,fakta,20,True,True,True,6642,17.6,bca-tahapan:1; bca-tahapan:2; bca-kartu-kredit:2; bca-deposito:2; bca-kartu-kredit:1; bca-kartu-kredit:2; bca-deposito:1; bca-kartu-kredit:1; bcainsurance-kendaraan:6
+N13,fakta,40,True,True,True,13720,17.6,bca-tahapan:1; bca-tahapan:2; bca-kartu-kredit:2; bca-deposito:2; bca-kartu-kredit:1; bca-kartu-kredit:2; bca-deposito:1; bca-kartu-kredit:1; bcainsurance-kendaraan:6; bca-deposito:1; bcainsurance-kendaraan:5; chubb-prime-term:12; chubb-proteksi-sehat:9; raya-tabungan-kerjasama:1; bcainsurance-kendaraan:3; bca-deposito:2; bcainsurance-kendaraan:1
+N14,fakta,1,True,True,False,390,19.1,bca-tahapan:1
+N14,fakta,3,True,True,True,1383,20.6,bca-tahapan:1
+N14,fakta,5,True,True,True,2489,19.7,bca-tahapan:1; bca-tahapan:2
+N14,fakta,10,True,True,True,3314,16.9,bca-tahapan:1; bca-tahapan:2; bca-tahapan:2; bcainsurance-kendaraan:6
+N14,fakta,20,True,True,True,6620,15.3,bca-tahapan:1; bca-tahapan:2; bcainsurance-kendaraan:6; bcainsurance-kendaraan:4; bcainsurance-kendaraan:2; bca-deposito:1; bcainsurance-kendaraan:5; raya-tabungan-kerjasama:2; bca-kartu-kredit:2
+N14,fakta,40,True,True,True,13857,16.3,bca-tahapan:1; bca-tahapan:2; bcainsurance-kendaraan:6; bcainsurance-kendaraan:4; bcainsurance-kendaraan:2; bca-deposito:1; bcainsurance-kendaraan:5; raya-tabungan-kerjasama:2; bca-kartu-kredit:2; msig-cyber:2; bca-kartu-kredit:1; bca-kartu-kredit:2; bcainsurance-kendaraan:2; bcainsurance-kendaraan:5; bcainsurance-kendaraan:6; chubb-proteksi-sehat:9; bcainsurance-kendaraan:6; chubb-prime-term:12; bca-deposito:2; ocbc-kpr-kendali:2; bca-deposito:1; bcainsurance-kendaraan:4; zurich-autocillin-ikhlas:3
+N15,fakta,1,True,True,False,129,18.9,raya-tabungan-kerjasama:1
+N15,fakta,3,True,True,False,807,17.6,raya-tabungan-kerjasama:1; raya-tabungan-kerjasama:2
+N15,fakta,5,True,True,False,1510,17.0,raya-tabungan-kerjasama:1; raya-tabungan-kerjasama:2; raya-tabungan-raya:2
+N15,fakta,10,True,True,True,3861,19.4,raya-tabungan-kerjasama:1; raya-tabungan-kerjasama:2; raya-tabungan-raya:2; raya-tabungan-raya:1; raya-tabungan-kerjasama:5
+N15,fakta,20,True,True,True,6566,17.7,raya-tabungan-kerjasama:1; raya-tabungan-kerjasama:2; raya-tabungan-raya:2; raya-tabungan-raya:1; raya-tabungan-kerjasama:5; raya-tabungan-kerjasama:4; raya-tabungan-raya:1; raya-tabungan-raya:4
+N15,fakta,40,True,True,True,12948,18.4,raya-tabungan-kerjasama:1; raya-tabungan-kerjasama:2; raya-tabungan-raya:2; raya-tabungan-raya:1; raya-tabungan-kerjasama:5; raya-tabungan-kerjasama:4; raya-tabungan-raya:4; raya-tabungan-kerjasama:3; raya-tabungan-raya:4; raya-tabungan-raya:5; raya-tabungan-raya:3
+N16,fakta,1,True,True,True,390,17.8,raya-tabungan-kerjasama:1
+N16,fakta,3,True,True,True,816,18.8,raya-tabungan-kerjasama:1; raya-tabungan-kerjasama:1
+N16,fakta,5,True,True,True,1764,16.2,raya-tabungan-kerjasama:1; raya-tabungan-kerjasama:2
+N16,fakta,10,True,True,True,3532,16.7,raya-tabungan-kerjasama:1; raya-tabungan-kerjasama:2; raya-tabungan-raya:2; raya-tabungan-kerjasama:5; raya-tabungan-raya:1
+N16,fakta,20,True,True,True,6975,17.3,raya-tabungan-kerjasama:1; raya-tabungan-kerjasama:2; raya-tabungan-raya:2; raya-tabungan-kerjasama:5; raya-tabungan-raya:1; raya-tabungan-raya:1; raya-tabungan-kerjasama:4; raya-tabungan-kerjasama:3
+N16,fakta,40,True,True,True,13370,18.3,raya-tabungan-kerjasama:1; raya-tabungan-kerjasama:2; raya-tabungan-raya:2; raya-tabungan-kerjasama:5; raya-tabungan-raya:1; raya-tabungan-kerjasama:4; raya-tabungan-kerjasama:3; raya-tabungan-raya:4; jtrust-kpr:5; raya-tabungan-raya:3
+N17,fakta,1,True,True,True,366,18.6,raya-tabungan-raya:4
+N17,fakta,3,True,True,True,849,18.6,raya-tabungan-raya:4; raya-tabungan-raya:2
+N17,fakta,5,True,True,True,1546,17.2,raya-tabungan-raya:4; raya-tabungan-raya:2; raya-tabungan-kerjasama:4
+N17,fakta,10,True,True,True,3227,17.1,raya-tabungan-raya:4; raya-tabungan-raya:2; raya-tabungan-kerjasama:4; raya-tabungan-raya:3; raya-tabungan-raya:1; raya-tabungan-kerjasama:5; raya-tabungan-kerjasama:4
+N17,fakta,20,True,True,True,6814,19.7,raya-tabungan-raya:4; raya-tabungan-raya:2; raya-tabungan-kerjasama:4; raya-tabungan-raya:3; raya-tabungan-raya:1; raya-tabungan-kerjasama:5; raya-tabungan-kerjasama:4; raya-tabungan-kerjasama:3; raya-tabungan-raya:1; raya-tabungan-kerjasama:2
+N17,fakta,40,True,True,True,13649,20.4,raya-tabungan-raya:4; raya-tabungan-raya:2; raya-tabungan-kerjasama:4; raya-tabungan-raya:3; raya-tabungan-raya:1; raya-tabungan-kerjasama:5; raya-tabungan-kerjasama:3; raya-tabungan-kerjasama:2; raya-tabungan-kerjasama:1; chubb-proteksi-sehat:5; chubb-proteksi-sehat:9; shinhan-kpr:3; raya-tabungan-raya:5; chubb-proteksi-sehat:7; chubb-proteksi-sehat:9
+N18,fakta,1,True,True,True,368,19.5,raya-tabungan-raya:2
+N18,fakta,3,True,True,True,1071,17.7,raya-tabungan-raya:2; raya-tabungan-kerjasama:2
+N18,fakta,5,True,True,True,1728,16.7,raya-tabungan-raya:2; raya-tabungan-kerjasama:2
+N18,fakta,10,True,True,True,3457,16.0,raya-tabungan-raya:2; raya-tabungan-kerjasama:2; raya-tabungan-raya:1; raya-tabungan-kerjasama:1
+N18,fakta,20,True,True,True,7133,17.8,raya-tabungan-raya:2; raya-tabungan-kerjasama:2; raya-tabungan-raya:1; raya-tabungan-kerjasama:1; raya-tabungan-raya:3; raya-tabungan-kerjasama:5; raya-tabungan-raya:5; raya-tabungan-kerjasama:4
+N18,fakta,40,True,True,True,13003,19.5,raya-tabungan-raya:2; raya-tabungan-kerjasama:2; raya-tabungan-raya:1; raya-tabungan-kerjasama:1; raya-tabungan-raya:3; raya-tabungan-kerjasama:5; raya-tabungan-raya:5; raya-tabungan-kerjasama:4; raya-tabungan-raya:4; jtrust-kpr:5; cimb-mc-gold:2; cimb-mc-world:2
+N19,fakta,1,True,True,True,340,20.9,allianz-life-secure:5
+N19,fakta,3,True,True,True,1102,18.1,allianz-life-secure:5; allianz-life-secure:1; allianz-life-secure:4
+N19,fakta,5,True,True,True,1730,17.3,allianz-life-secure:5; allianz-life-secure:1; allianz-life-secure:4; allianz-life-secure:1
+N19,fakta,10,True,True,True,3910,19.8,allianz-life-secure:5; allianz-life-secure:1; allianz-life-secure:4; allianz-life-secure:1
+N19,fakta,20,True,True,True,7093,19.8,allianz-life-secure:5; allianz-life-secure:1; allianz-life-secure:4; allianz-optimall:6; allianz-life-secure:3; allianz-life-secure:2; allianz-life-secure:3
+N19,fakta,40,True,True,True,13313,18.2,allianz-life-secure:5; allianz-life-secure:1; allianz-life-secure:4; allianz-optimall:6; allianz-life-secure:3; allianz-life-secure:2; allianz-life-secure:3; allianz-life-secure:4; chubb-proteksi-sehat:9; chubb-prime-term:12; allianz-life-secure:1; allianz-optimall:3
+N20,fakta,1,True,True,True,380,18.1,allianz-life-secure:5
+N20,fakta,3,True,True,True,1030,18.4,allianz-life-secure:5; allianz-life-secure:1
+N20,fakta,5,True,True,True,1684,17.8,allianz-life-secure:5; allianz-life-secure:1
+N20,fakta,10,True,True,True,3728,18.4,allianz-life-secure:5; allianz-life-secure:1; allianz-life-secure:1; allianz-life-secure:4; allianz-life-secure:3
+N20,fakta,20,True,True,True,6977,161.5,allianz-life-secure:5; allianz-life-secure:1; allianz-life-secure:1; allianz-life-secure:4; allianz-life-secure:3; allianz-life-secure:3; allianz-life-secure:3; allianz-life-secure:1
+N20,fakta,40,True,True,True,14034,19.2,allianz-life-secure:5; allianz-life-secure:1; allianz-life-secure:4; allianz-life-secure:3; allianz-life-secure:4; allianz-life-secure:2; allianz-life-secure:2; allianz-optimall:2; allianz-optimall:3; allianz-optimall:3
+N21,fakta,1,True,True,True,383,18.4,chubb-eaziguard:3
+N21,fakta,3,True,True,True,1033,17.8,chubb-eaziguard:3; chubb-eaziguard:1; chubb-eaziguard:6
+N21,fakta,5,True,True,True,1664,19.9,chubb-eaziguard:3; chubb-eaziguard:1; chubb-eaziguard:6; chubb-eaziguard:4
+N21,fakta,10,True,True,True,3640,17.9,chubb-eaziguard:3; chubb-eaziguard:1; chubb-eaziguard:6; chubb-eaziguard:4; chubb-eaziguard:7
+N21,fakta,20,True,True,True,6643,18.6,chubb-eaziguard:3; chubb-eaziguard:1; chubb-eaziguard:6; chubb-eaziguard:4; chubb-eaziguard:7; chubb-eaziguard:1; chubb-eaziguard:5; chubb-eaziguard:2; chubb-eaziguard:7; chubb-prime-term:12; chubb-eaziguard:8; chubb-proteksi-sehat:9; allianz-life-secure:3
+N21,fakta,40,True,True,True,14189,17.5,chubb-eaziguard:3; chubb-eaziguard:1; chubb-eaziguard:6; chubb-eaziguard:4; chubb-eaziguard:7; chubb-eaziguard:5; chubb-eaziguard:2; chubb-eaziguard:7; chubb-prime-term:12; chubb-eaziguard:8; chubb-proteksi-sehat:9; allianz-life-secure:3; chubb-eaziguard:2; chubb-prime-term:5; chubb-proteksi-sehat:4; chubb-prime-term:7; chubb-prime-term:9
+N22,fakta,1,True,False,False,339,17.8,chubb-prime-term:5
+N22,fakta,3,True,True,True,1017,17.5,chubb-prime-term:5; chubb-prime-term:9
+N22,fakta,5,True,True,True,1548,19.8,chubb-prime-term:5; chubb-prime-term:9; chubb-prime-term:11; chubb-prime-term:12
+N22,fakta,10,True,True,True,3254,21.5,chubb-prime-term:5; chubb-prime-term:9; chubb-prime-term:11; chubb-prime-term:12; chubb-prime-term:3; chubb-eaziguard:4; chubb-prime-term:9; chubb-prime-term:3
+N22,fakta,20,True,True,True,6640,18.6,chubb-prime-term:5; chubb-prime-term:9; chubb-prime-term:11; chubb-prime-term:12; chubb-prime-term:3; chubb-eaziguard:4; chubb-prime-term:9; chubb-prime-term:3; chubb-prime-term:4; chubb-prime-term:8; chubb-eaziguard:6; chubb-prime-term:4; chubb-prime-term:12; chubb-prime-term:6
+N22,fakta,40,True,True,True,12793,18.4,chubb-prime-term:5; chubb-prime-term:9; chubb-prime-term:11; chubb-prime-term:12; chubb-prime-term:3; chubb-eaziguard:4; chubb-prime-term:9; chubb-prime-term:4; chubb-prime-term:8; chubb-eaziguard:6; chubb-prime-term:4; chubb-prime-term:12; chubb-prime-term:6; chubb-proteksi-sehat:4; chubb-prime-term:1; chubb-prime-term:7; chubb-prime-term:6; chubb-prime-term:8; chubb-proteksi-sehat:6; chubb-prime-term:13; chubb-proteksi-sehat:9; chubb-prime-term:11; chubb-prime-term:2
+N23,fakta,1,True,True,False,339,21.9,chubb-prime-term:5
+N23,fakta,3,True,True,True,971,21.4,chubb-prime-term:5; chubb-prime-term:4
+N23,fakta,5,True,True,True,1409,20.2,chubb-prime-term:5; chubb-prime-term:4; chubb-prime-term:11
+N23,fakta,10,True,True,True,3275,19.3,chubb-prime-term:5; chubb-prime-term:4; chubb-prime-term:11; chubb-prime-term:12; chubb-prime-term:9; chubb-proteksi-sehat:4; chubb-eaziguard:4
+N23,fakta,20,True,True,True,6117,21.9,chubb-prime-term:5; chubb-prime-term:4; chubb-prime-term:11; chubb-prime-term:12; chubb-prime-term:9; chubb-proteksi-sehat:4; chubb-eaziguard:4; chubb-prime-term:13; chubb-prime-term:4; chubb-prime-term:6; chubb-prime-term:7; chubb-prime-term:1
+N23,fakta,40,True,True,True,13132,19.1,chubb-prime-term:5; chubb-prime-term:4; chubb-prime-term:11; chubb-prime-term:12; chubb-prime-term:9; chubb-proteksi-sehat:4; chubb-eaziguard:4; chubb-prime-term:13; chubb-prime-term:4; chubb-prime-term:6; chubb-prime-term:7; chubb-prime-term:1; chubb-prime-term:3; chubb-prime-term:3; chubb-prime-term:8; chubb-prime-term:9; chubb-proteksi-sehat:9
+N24,fakta,1,True,True,False,361,18.0,bcainsurance-kendaraan:1
+N24,fakta,3,True,True,False,1036,17.6,bcainsurance-kendaraan:1; bcainsurance-kendaraan:5
+N24,fakta,5,True,True,False,1720,17.7,bcainsurance-kendaraan:1; bcainsurance-kendaraan:5; bcainsurance-kendaraan:3; bcainsurance-kendaraan:3
+N24,fakta,10,True,True,False,3431,16.2,bcainsurance-kendaraan:1; bcainsurance-kendaraan:5; bcainsurance-kendaraan:3; bcainsurance-kendaraan:3; bcainsurance-kendaraan:2; bcainsurance-kendaraan:5; hanwha-premier:3
+N24,fakta,20,True,True,False,6948,17.2,bcainsurance-kendaraan:1; bcainsurance-kendaraan:5; bcainsurance-kendaraan:3; bcainsurance-kendaraan:3; bcainsurance-kendaraan:2; bcainsurance-kendaraan:5; hanwha-premier:3; bcainsurance-kendaraan:6; bcainsurance-kendaraan:3; bcainsurance-kendaraan:1; bcainsurance-kendaraan:6; bcainsurance-kendaraan:4; bcainsurance-kendaraan:6
+N24,fakta,40,True,True,True,14476,17.1,bcainsurance-kendaraan:1; bcainsurance-kendaraan:5; bcainsurance-kendaraan:3; bcainsurance-kendaraan:3; bcainsurance-kendaraan:2; hanwha-premier:3; bcainsurance-kendaraan:6; bcainsurance-kendaraan:3; bcainsurance-kendaraan:1; bcainsurance-kendaraan:6; bcainsurance-kendaraan:4; bcainsurance-kendaraan:2; bcainsurance-kendaraan:4; hanwha-premier:4; bcainsurance-kendaraan:2; greateastern-motor:3; zurich-autocillin-ikhlas:4; zurich-autocillin-ikhlas:8; zurich-autocillin-ikhlas:9; bca-deposito:1; msig-kendaraan:4
+N25,fakta,1,True,True,True,310,16.7,bcainsurance-kendaraan:5
+N25,fakta,3,True,True,True,1032,16.1,bcainsurance-kendaraan:5; bcainsurance-kendaraan:6
+N25,fakta,5,True,True,True,1785,17.2,bcainsurance-kendaraan:5; bcainsurance-kendaraan:6
+N25,fakta,10,True,True,True,3439,18.5,bcainsurance-kendaraan:5; bcainsurance-kendaraan:6; bcainsurance-kendaraan:4; bcainsurance-kendaraan:1; bcainsurance-kendaraan:4
+N25,fakta,20,True,True,True,6994,18.4,bcainsurance-kendaraan:5; bcainsurance-kendaraan:6; bcainsurance-kendaraan:4; bcainsurance-kendaraan:1; bcainsurance-kendaraan:4; bcainsurance-kendaraan:4; zurich-autocillin-ikhlas:8; bcainsurance-kendaraan:3; zurich-autocillin-ikhlas:10; zurich-autocillin-ikhlas:6; bcainsurance-kendaraan:6; bcainsurance-kendaraan:1
+N25,fakta,40,True,True,True,14811,17.8,bcainsurance-kendaraan:5; bcainsurance-kendaraan:6; bcainsurance-kendaraan:4; bcainsurance-kendaraan:1; bcainsurance-kendaraan:4; zurich-autocillin-ikhlas:8; bcainsurance-kendaraan:3; zurich-autocillin-ikhlas:10; zurich-autocillin-ikhlas:6; bcainsurance-kendaraan:6; bcainsurance-kendaraan:1; bcainsurance-kendaraan:2; msig-kendaraan:6; zurich-autocillin-ikhlas:4; greateastern-motor:1; bcainsurance-kendaraan:5; bcainsurance-kendaraan:2; zurich-autocillin-ikhlas:8; bcainsurance-kendaraan:1; bcainsurance-kendaraan:3; zurich-autocillin-ikhlas:3
+N26,fakta,1,True,True,True,383,17.4,greateastern-motor:4
+N26,fakta,3,True,True,True,1449,19.2,greateastern-motor:4; greateastern-motor:3
+N26,fakta,5,True,True,True,2402,18.1,greateastern-motor:4; greateastern-motor:3
+N26,fakta,10,True,True,True,3779,16.7,greateastern-motor:4; greateastern-motor:3; greateastern-motor:5; zurich-autocillin-ikhlas:5; greateastern-motor:1
+N26,fakta,20,True,True,True,7275,16.8,greateastern-motor:4; greateastern-motor:3; greateastern-motor:5; zurich-autocillin-ikhlas:5; greateastern-motor:1; zurich-motopro:5; zurich-autocillin-ikhlas:6; greateastern-motor:5; greateastern-motor:4
+N26,fakta,40,True,True,True,14513,17.5,greateastern-motor:4; greateastern-motor:3; greateastern-motor:5; zurich-autocillin-ikhlas:5; greateastern-motor:1; zurich-motopro:5; zurich-autocillin-ikhlas:6; greateastern-motor:4; chubb-eaziguard:4; msig-kendaraan:4; allianz-optimall:3; chubb-proteksi-sehat:4
+N27,fakta,1,True,True,True,365,15.8,msig-kendaraan:5
+N27,fakta,3,True,True,True,1110,15.3,msig-kendaraan:5; msig-kendaraan:5; msig-kendaraan:6
+N27,fakta,5,True,True,True,1700,15.4,msig-kendaraan:5; msig-kendaraan:5; msig-kendaraan:6
+N27,fakta,10,True,True,True,3385,17.7,msig-kendaraan:5; msig-kendaraan:5; msig-kendaraan:6; msig-cyber:4; msig-kendaraan:6; msig-cyber:4; msig-cyber:3
+N27,fakta,20,True,True,True,6852,16.8,msig-kendaraan:5; msig-kendaraan:5; msig-kendaraan:6; msig-cyber:4; msig-kendaraan:6; msig-cyber:4; msig-cyber:3; msig-kendaraan:7; zurich-autocillin-ikhlas:5; greateastern-motor:5; zurich-autocillin-ikhlas:6; msig-kendaraan:4; zurich-autocillin-ikhlas:8
+N27,fakta,40,True,True,True,14202,14.9,msig-kendaraan:5; msig-kendaraan:5; msig-kendaraan:6; msig-cyber:4; msig-cyber:4; msig-cyber:3; msig-kendaraan:7; zurich-autocillin-ikhlas:5; greateastern-motor:5; zurich-autocillin-ikhlas:6; msig-kendaraan:4; zurich-autocillin-ikhlas:8; zurich-autocillin-ikhlas:7; msig-kendaraan:1; msig-cyber:5; msig-kendaraan:3; zurich-autocillin-ikhlas:5; msig-kendaraan:2; msig-kendaraan:7; zurich-motopro:5; zurich-autocillin-ikhlas:9; msig-kendaraan:1; greateastern-motor:4; chubb-prime-term:5
+N28,fakta,1,True,False,False,390,16.3,zurich-autocillin-ikhlas:8
+N28,fakta,3,True,False,False,1409,17.3,zurich-autocillin-ikhlas:8
+N28,fakta,5,True,False,False,1799,19.3,zurich-autocillin-ikhlas:8; zurich-autocillin-ikhlas:5
+N28,fakta,10,True,False,False,3330,19.7,zurich-autocillin-ikhlas:8; zurich-autocillin-ikhlas:5; zurich-autocillin-ikhlas:9; zurich-autocillin-ikhlas:7; zurich-autocillin-ikhlas:8; zurich-autocillin-ikhlas:6; zurich-motopro:2
+N28,fakta,20,True,False,False,6903,18.0,zurich-autocillin-ikhlas:8; zurich-autocillin-ikhlas:5; zurich-autocillin-ikhlas:9; zurich-autocillin-ikhlas:7; zurich-autocillin-ikhlas:8; zurich-autocillin-ikhlas:6; zurich-motopro:2; zurich-autocillin-ikhlas:11; zurich-autocillin-ikhlas:3; zurich-autocillin-ikhlas:4; zurich-autocillin-ikhlas:1
+N28,fakta,40,True,True,False,13392,19.1,zurich-autocillin-ikhlas:8; zurich-autocillin-ikhlas:5; zurich-autocillin-ikhlas:9; zurich-autocillin-ikhlas:7; zurich-autocillin-ikhlas:8; zurich-autocillin-ikhlas:6; zurich-motopro:2; zurich-autocillin-ikhlas:11; zurich-autocillin-ikhlas:3; zurich-autocillin-ikhlas:4; zurich-autocillin-ikhlas:1; zurich-autocillin-ikhlas:2; zurich-autocillin-ikhlas:5; zurich-autocillin-ikhlas:10; zurich-autocillin-ikhlas:2; zurich-autocillin-ikhlas:11; zurich-autocillin-ikhlas:12; zurich-motopro:7; zurich-motopro:5
+N29,fakta,1,True,True,True,343,18.8,zurich-autocillin-ikhlas:8
+N29,fakta,3,True,True,True,1044,19.3,zurich-autocillin-ikhlas:8; zurich-autocillin-ikhlas:9; zurich-autocillin-ikhlas:3
+N29,fakta,5,True,True,True,1770,19.2,zurich-autocillin-ikhlas:8; zurich-autocillin-ikhlas:9; zurich-autocillin-ikhlas:3; zurich-autocillin-ikhlas:10
+N29,fakta,10,True,True,True,3245,18.4,zurich-autocillin-ikhlas:8; zurich-autocillin-ikhlas:9; zurich-autocillin-ikhlas:3; zurich-autocillin-ikhlas:10; zurich-autocillin-ikhlas:6; zurich-autocillin-ikhlas:5
+N29,fakta,20,True,True,True,7777,19.0,zurich-autocillin-ikhlas:8; zurich-autocillin-ikhlas:9; zurich-autocillin-ikhlas:3; zurich-autocillin-ikhlas:10; zurich-autocillin-ikhlas:6; zurich-autocillin-ikhlas:5; zurich-autocillin-ikhlas:6; zurich-autocillin-ikhlas:7; zurich-autocillin-ikhlas:1; zurich-autocillin-ikhlas:5; zurich-autocillin-ikhlas:8
+N29,fakta,40,True,True,True,14776,19.7,zurich-autocillin-ikhlas:8; zurich-autocillin-ikhlas:9; zurich-autocillin-ikhlas:3; zurich-autocillin-ikhlas:10; zurich-autocillin-ikhlas:6; zurich-autocillin-ikhlas:5; zurich-autocillin-ikhlas:6; zurich-autocillin-ikhlas:7; zurich-autocillin-ikhlas:1; zurich-autocillin-ikhlas:5; zurich-autocillin-ikhlas:3; zurich-autocillin-ikhlas:4; zurich-motopro:5; zurich-autocillin-ikhlas:2
+N30,fakta,1,True,True,True,398,18.2,zurich-motopro:6
+N30,fakta,3,True,True,True,1095,17.8,zurich-motopro:6; zurich-motopro:4
+N30,fakta,5,True,True,True,1810,17.4,zurich-motopro:6; zurich-motopro:4; zurich-motopro:1
+N30,fakta,10,True,True,True,3490,17.6,zurich-motopro:6; zurich-motopro:4; zurich-motopro:1; zurich-motopro:7; zurich-motopro:3
+N30,fakta,20,True,True,True,7304,19.4,zurich-motopro:6; zurich-motopro:4; zurich-motopro:1; zurich-motopro:7; zurich-motopro:3; zurich-motopro:8; zurich-motopro:5; zurich-motopro:2
+N30,fakta,40,True,True,True,14169,17.6,zurich-motopro:6; zurich-motopro:4; zurich-motopro:1; zurich-motopro:7; zurich-motopro:3; zurich-motopro:8; zurich-motopro:5; zurich-motopro:2; zurich-autocillin-ikhlas:11; zurich-autocillin-ikhlas:1; zurich-motopro:5; zurich-autocillin-ikhlas:8; zurich-motopro:5
+N31,fakta,1,True,True,True,368,19.3,zurich-motopro:7
+N31,fakta,3,True,True,True,1096,20.5,zurich-motopro:7; zurich-motopro:5; zurich-autocillin-ikhlas:6
+N31,fakta,5,True,True,True,1852,19.2,zurich-motopro:7; zurich-motopro:5; zurich-autocillin-ikhlas:6; zurich-autocillin-ikhlas:11; zurich-motopro:3
+N31,fakta,10,True,True,True,3410,19.2,zurich-motopro:7; zurich-motopro:5; zurich-autocillin-ikhlas:6; zurich-autocillin-ikhlas:11; zurich-motopro:3; zurich-motopro:6; zurich-motopro:6
+N31,fakta,20,True,True,True,7473,19.3,zurich-motopro:7; zurich-motopro:5; zurich-autocillin-ikhlas:6; zurich-autocillin-ikhlas:11; zurich-motopro:3; zurich-motopro:6; zurich-autocillin-ikhlas:5; zurich-motopro:7; zurich-motopro:2; chubb-proteksi-sehat:9; zurich-motopro:4; zurich-motopro:5; zurich-autocillin-ikhlas:4
+N31,fakta,40,True,True,True,15572,19.4,zurich-motopro:7; zurich-motopro:5; zurich-autocillin-ikhlas:6; zurich-autocillin-ikhlas:11; zurich-motopro:3; zurich-motopro:6; zurich-autocillin-ikhlas:5; zurich-motopro:2; chubb-proteksi-sehat:9; zurich-motopro:4; zurich-autocillin-ikhlas:4; zurich-motopro:2; zurich-motopro:1; chubb-prime-term:12; zurich-motopro:1; zurich-motopro:8
+N32,fakta,1,True,True,True,316,19.8,astra-hospital-cash:3
+N32,fakta,3,True,True,True,1032,20.9,astra-hospital-cash:3; astra-hospital-cash:4; astra-hospital-cash:2
+N32,fakta,5,True,True,True,2081,18.4,astra-hospital-cash:3; astra-hospital-cash:4; astra-hospital-cash:2; astra-hospital-cash:5
+N32,fakta,10,True,True,True,3495,19.8,astra-hospital-cash:3; astra-hospital-cash:4; astra-hospital-cash:2; astra-hospital-cash:5; astra-hospital-cash:1; astra-hospital-cash:4; astra-hospital-cash:1
+N32,fakta,20,True,True,True,7748,20.3,astra-hospital-cash:3; astra-hospital-cash:4; astra-hospital-cash:2; astra-hospital-cash:5; astra-hospital-cash:1; astra-hospital-cash:4; astra-hospital-cash:1; astra-hospital-cash:3; astra-hospital-cash:1; astra-hospital-cash:1
+N32,fakta,40,True,True,True,15507,20.5,astra-hospital-cash:3; astra-hospital-cash:4; astra-hospital-cash:2; astra-hospital-cash:5; astra-hospital-cash:1; astra-hospital-cash:1; astra-hospital-cash:3; astra-hospital-cash:1; astra-hospital-cash:5; astra-hospital-cash:3; astra-hospital-cash:4; chubb-proteksi-sehat:6; astra-medis-bedah-plus:3
+N33,fakta,1,True,False,False,332,21.6,astra-hospital-cash:4
+N33,fakta,3,True,False,False,1086,19.0,astra-hospital-cash:4; astra-hospital-cash:2; astra-hospital-cash:2
+N33,fakta,5,True,True,True,1811,19.0,astra-hospital-cash:4; astra-hospital-cash:2; astra-hospital-cash:2; astra-hospital-cash:1
+N33,fakta,10,True,True,True,3650,17.6,astra-hospital-cash:4; astra-hospital-cash:2; astra-hospital-cash:1; astra-hospital-cash:1; astra-hospital-cash:1; astra-hospital-cash:3
+N33,fakta,20,True,True,True,7561,18.9,astra-hospital-cash:4; astra-hospital-cash:2; astra-hospital-cash:1; astra-hospital-cash:1; astra-hospital-cash:1; astra-hospital-cash:3
+N33,fakta,40,True,True,True,14033,20.1,astra-hospital-cash:4; astra-hospital-cash:2; astra-hospital-cash:1; astra-hospital-cash:3; astra-hospital-cash:5; astra-hospital-cash:2; astra-hospital-cash:3; astra-hospital-cash:4; astra-hospital-cash:3
+N34,fakta,1,True,False,False,390,17.3,astra-medis-bedah-plus:1
+N34,fakta,3,True,False,False,985,17.3,astra-medis-bedah-plus:1; astra-medis-bedah-plus:1; astra-medis-bedah-plus:1
+N34,fakta,5,True,False,False,1643,17.6,astra-medis-bedah-plus:1; astra-medis-bedah-plus:1; astra-medis-bedah-plus:1; astra-medis-bedah-plus:3; astra-medis-bedah-plus:3
+N34,fakta,10,True,True,False,3061,17.1,astra-medis-bedah-plus:1; astra-medis-bedah-plus:1; astra-medis-bedah-plus:1; astra-medis-bedah-plus:3; astra-medis-bedah-plus:3; astra-medis-bedah-plus:2; astra-medis-bedah-plus:3; astra-medis-bedah-plus:4
+N34,fakta,20,True,True,True,6967,17.2,astra-medis-bedah-plus:1; astra-medis-bedah-plus:1; astra-medis-bedah-plus:3; astra-medis-bedah-plus:2; astra-medis-bedah-plus:3; astra-medis-bedah-plus:4; astra-medis-bedah-plus:2; astra-medis-bedah-plus:3
+N34,fakta,40,True,True,True,13478,16.8,astra-medis-bedah-plus:1; astra-medis-bedah-plus:1; astra-medis-bedah-plus:3; astra-medis-bedah-plus:2; astra-medis-bedah-plus:4; astra-medis-bedah-plus:2; astra-medis-bedah-plus:2; astra-medis-bedah-plus:4; astra-medis-bedah-plus:1
+N35,fakta,1,True,False,False,364,17.7,chubb-proteksi-sehat:10
+N35,fakta,3,True,False,False,1510,19.3,chubb-proteksi-sehat:10; chubb-proteksi-sehat:1
+N35,fakta,5,True,False,False,1825,15.9,chubb-proteksi-sehat:10; chubb-proteksi-sehat:1; chubb-proteksi-sehat:6
+N35,fakta,10,True,False,False,3190,17.1,chubb-proteksi-sehat:10; chubb-proteksi-sehat:1; chubb-proteksi-sehat:6; chubb-proteksi-sehat:10; chubb-proteksi-sehat:3; chubb-proteksi-sehat:9; chubb-proteksi-sehat:1
+N35,fakta,20,True,True,True,7127,19.0,chubb-proteksi-sehat:10; chubb-proteksi-sehat:1; chubb-proteksi-sehat:6; chubb-proteksi-sehat:3; chubb-proteksi-sehat:9; chubb-proteksi-sehat:4; chubb-proteksi-sehat:7; chubb-proteksi-sehat:5; chubb-proteksi-sehat:2; chubb-proteksi-sehat:5; chubb-proteksi-sehat:8
+N35,fakta,40,True,True,True,14228,15.6,chubb-proteksi-sehat:10; chubb-proteksi-sehat:1; chubb-proteksi-sehat:6; chubb-proteksi-sehat:3; chubb-proteksi-sehat:9; chubb-proteksi-sehat:4; chubb-proteksi-sehat:7; chubb-proteksi-sehat:5; chubb-proteksi-sehat:2; chubb-proteksi-sehat:8; chubb-proteksi-sehat:9
+N36,fakta,1,True,True,False,382,16.7,hanwha-premier:6
+N36,fakta,3,True,True,True,1010,16.3,hanwha-premier:6; hanwha-premier:4
+N36,fakta,5,True,True,True,1723,16.6,hanwha-premier:6; hanwha-premier:4; hanwha-premier:1; hanwha-premier:7
+N36,fakta,10,True,True,True,3377,19.5,hanwha-premier:6; hanwha-premier:4; hanwha-premier:1; hanwha-premier:7; hanwha-premier:3; hanwha-premier:8; hanwha-premier:2; hanwha-premier:6
+N36,fakta,20,True,True,True,6817,16.5,hanwha-premier:6; hanwha-premier:4; hanwha-premier:1; hanwha-premier:7; hanwha-premier:3; hanwha-premier:8; hanwha-premier:2; hanwha-premier:6; hanwha-premier:2; hanwha-premier:5; hanwha-premier:7; hanwha-premier:6; hanwha-premier:6; hanwha-premier:4
+N36,fakta,40,True,True,True,14479,16.3,hanwha-premier:6; hanwha-premier:4; hanwha-premier:1; hanwha-premier:7; hanwha-premier:3; hanwha-premier:8; hanwha-premier:2; hanwha-premier:6; hanwha-premier:5; hanwha-premier:7; hanwha-premier:4; hanwha-premier:5; hanwha-premier:5; hanwha-premier:3
+N37,fakta,1,False,False,False,393,17.3,msig-kendaraan:2
+N37,fakta,3,True,True,True,1120,16.7,msig-kendaraan:2; msig-cyber:2; msig-cyber:5
+N37,fakta,5,True,True,True,1682,18.6,msig-kendaraan:2; msig-cyber:2; msig-cyber:5; msig-cyber:2
+N37,fakta,10,True,True,True,3410,20.7,msig-kendaraan:2; msig-cyber:2; msig-cyber:5; msig-cyber:2; msig-kendaraan:6; msig-cyber:1; msig-cyber:4
+N37,fakta,20,True,True,True,7296,17.4,msig-kendaraan:2; msig-cyber:2; msig-cyber:5; msig-cyber:2; msig-kendaraan:6; msig-cyber:1; msig-cyber:4; zurich-autocillin-ikhlas:7; msig-kendaraan:6; msig-cyber:3; zurich-motopro:6
+N37,fakta,40,True,True,True,13204,19.2,msig-kendaraan:2; msig-cyber:2; msig-cyber:5; msig-cyber:2; msig-kendaraan:6; msig-cyber:1; msig-cyber:4; zurich-autocillin-ikhlas:7; msig-kendaraan:6; msig-cyber:3; zurich-motopro:6; msig-cyber:4; msig-kendaraan:4; msig-cyber:4; msig-cyber:3; msig-kendaraan:3; msig-kendaraan:7; msig-kendaraan:5; ocbc-kpr-kendali:2; cimb-mc-gold:2; msig-cyber:2; msig-kendaraan:7; msig-kendaraan:3; cimb-mc-world:2; msig-kendaraan:1; msig-kendaraan:4
+N38,fakta,1,True,True,True,391,15.4,allianz-optimall:1
+N38,fakta,3,True,True,True,1144,16.9,allianz-optimall:1; allianz-optimall:2
+N38,fakta,5,True,True,True,1837,16.7,allianz-optimall:1; allianz-optimall:2; allianz-optimall:6; allianz-optimall:1
+N38,fakta,10,True,True,True,3379,16.5,allianz-optimall:1; allianz-optimall:2; allianz-optimall:6; allianz-optimall:6; allianz-optimall:2; allianz-optimall:4
+N38,fakta,20,True,True,True,7124,19.3,allianz-optimall:1; allianz-optimall:2; allianz-optimall:6; allianz-optimall:6; allianz-optimall:2; allianz-optimall:4; allianz-optimall:3; allianz-optimall:4; allianz-optimall:3; allianz-optimall:3; allianz-optimall:3; allianz-optimall:5
+N38,fakta,40,True,True,True,14896,16.7,allianz-optimall:1; allianz-optimall:2; allianz-optimall:6; allianz-optimall:6; allianz-optimall:2; allianz-optimall:4; allianz-optimall:3; allianz-optimall:4; allianz-optimall:5; allianz-life-secure:4; allianz-life-secure:3; allianz-optimall:5; allianz-life-secure:3; astra-medis-bedah-plus:1; allianz-life-secure:4; chubb-eaziguard:1; allianz-life-secure:1; chubb-proteksi-sehat:7; chubb-prime-term:11
+N39,perbandingan,1,False,False,False,390,18.8,bca-tahapan:1
+N39,perbandingan,3,True,True,False,1415,19.5,bca-tahapan:1; raya-tabungan-raya:2
+N39,perbandingan,5,True,True,False,2098,18.4,bca-tahapan:1; raya-tabungan-raya:2; raya-tabungan-kerjasama:2
+N39,perbandingan,10,True,True,False,3847,20.2,bca-tahapan:1; raya-tabungan-raya:2; raya-tabungan-kerjasama:2; raya-tabungan-raya:1; raya-tabungan-kerjasama:1
+N39,perbandingan,20,True,True,True,7526,17.8,bca-tahapan:1; raya-tabungan-raya:2; raya-tabungan-kerjasama:2; raya-tabungan-raya:1; raya-tabungan-kerjasama:1; bca-kartu-kredit:1; bca-kartu-kredit:1; bca-tahapan:2; raya-tabungan-raya:3
+N39,perbandingan,40,True,True,True,14855,18.3,bca-tahapan:1; raya-tabungan-raya:2; raya-tabungan-kerjasama:2; raya-tabungan-raya:1; raya-tabungan-kerjasama:1; bca-kartu-kredit:1; bca-kartu-kredit:1; bca-tahapan:2; raya-tabungan-raya:3; raya-tabungan-raya:4; raya-tabungan-raya:4; bcainsurance-kendaraan:4; bca-kartu-kredit:2; raya-tabungan-kerjasama:5
+N40,perbandingan,1,False,False,False,394,17.2,raya-tabungan-raya:2
+N40,perbandingan,3,False,False,False,1097,18.6,raya-tabungan-raya:2; raya-tabungan-kerjasama:2
+N40,perbandingan,5,False,False,False,1597,19.4,raya-tabungan-raya:2; raya-tabungan-kerjasama:2; raya-tabungan-raya:1; raya-tabungan-kerjasama:1
+N40,perbandingan,10,False,False,False,3409,19.8,raya-tabungan-raya:2; raya-tabungan-kerjasama:2; raya-tabungan-raya:1; raya-tabungan-kerjasama:1; raya-tabungan-raya:1; raya-tabungan-kerjasama:1; raya-tabungan-raya:4; raya-tabungan-kerjasama:5
+N40,perbandingan,20,True,True,True,7031,21.4,raya-tabungan-raya:2; raya-tabungan-kerjasama:2; raya-tabungan-raya:1; raya-tabungan-kerjasama:1; raya-tabungan-raya:1; raya-tabungan-kerjasama:1; raya-tabungan-raya:4; raya-tabungan-kerjasama:5; raya-tabungan-raya:5; raya-tabungan-raya:4; bca-tahapan:1; jtrust-kpr:5; bca-deposito:1
+N40,perbandingan,40,True,True,True,13412,20.5,raya-tabungan-raya:2; raya-tabungan-kerjasama:2; raya-tabungan-raya:1; raya-tabungan-kerjasama:1; raya-tabungan-raya:4; raya-tabungan-kerjasama:5; raya-tabungan-raya:5; raya-tabungan-raya:4; bca-tahapan:1; jtrust-kpr:5; bca-deposito:1; raya-tabungan-raya:3; raya-tabungan-kerjasama:4; raya-tabungan-kerjasama:3; bca-tahapan:2; bcainsurance-kendaraan:5
+N41,perbandingan,1,False,False,False,361,17.5,shinhan-kpr:1
+N41,perbandingan,3,False,False,False,978,20.1,shinhan-kpr:1; shinhan-kpr:3
+N41,perbandingan,5,True,False,False,1692,21.4,shinhan-kpr:1; shinhan-kpr:3; jtrust-kpr:5; jtrust-kpr:5
+N41,perbandingan,10,True,True,True,3522,18.6,shinhan-kpr:1; shinhan-kpr:3; jtrust-kpr:5; jtrust-kpr:5; jtrust-kpr:3; jtrust-kpr:1; jtrust-kpr:4; jtrust-kpr:11
+N41,perbandingan,20,True,True,True,7089,20.7,shinhan-kpr:1; shinhan-kpr:3; jtrust-kpr:5; jtrust-kpr:3; jtrust-kpr:1; jtrust-kpr:4; jtrust-kpr:11; jtrust-kpr:7; shinhan-kpr:4
+N41,perbandingan,40,True,True,True,13177,20.3,shinhan-kpr:1; shinhan-kpr:3; jtrust-kpr:5; jtrust-kpr:3; jtrust-kpr:1; jtrust-kpr:4; jtrust-kpr:11; jtrust-kpr:7; shinhan-kpr:4; shinhan-kpr:2; jtrust-kpr:6; jtrust-kpr:4; jtrust-kpr:10; jtrust-kpr:9; jtrust-kpr:12; jtrust-kpr:3; jtrust-kpr:8
+N42,perbandingan,1,False,False,False,380,18.9,ocbc-kpr-kendali:1
+N42,perbandingan,3,True,False,False,1111,21.0,ocbc-kpr-kendali:1; shinhan-kpr:2; ocbc-kpr-kendali:2
+N42,perbandingan,5,True,False,False,1717,19.7,ocbc-kpr-kendali:1; shinhan-kpr:2; ocbc-kpr-kendali:2; ocbc-kpr-kendali:1
+N42,perbandingan,10,True,True,False,3708,20.3,ocbc-kpr-kendali:1; shinhan-kpr:2; ocbc-kpr-kendali:2; ocbc-kpr-kendali:1; ocbc-kpr-kendali:1; shinhan-kpr:1; ocbc-kpr-kendali:2
+N42,perbandingan,20,True,True,False,6621,21.2,ocbc-kpr-kendali:1; shinhan-kpr:2; ocbc-kpr-kendali:2; ocbc-kpr-kendali:1; ocbc-kpr-kendali:1; shinhan-kpr:1; ocbc-kpr-kendali:2; shinhan-kpr:3; ocbc-kpr-kendali:2; ocbc-kpr-kendali:2; shinhan-kpr:3; ocbc-kpr-kendali:2; shinhan-kpr:1
+N42,perbandingan,40,True,True,False,13896,20.2,ocbc-kpr-kendali:1; shinhan-kpr:2; ocbc-kpr-kendali:2; shinhan-kpr:1; shinhan-kpr:3; shinhan-kpr:1; shinhan-kpr:4; jtrust-kpr:2
+N43,perbandingan,1,False,False,False,386,19.1,cimb-mc-world:1
+N43,perbandingan,3,True,True,True,1086,17.8,cimb-mc-world:1; cimb-mc-gold:1; cimb-mc-gold:1
+N43,perbandingan,5,True,True,True,1694,18.4,cimb-mc-world:1; cimb-mc-gold:1; cimb-mc-gold:1; cimb-mc-gold:1; cimb-mc-world:1
+N43,perbandingan,10,True,True,True,3429,17.5,cimb-mc-world:1; cimb-mc-gold:1; cimb-mc-gold:1; cimb-mc-world:1; cimb-mc-world:1; cimb-mc-gold:1
+N43,perbandingan,20,True,True,True,9275,19.6,cimb-mc-world:1; cimb-mc-gold:1; cimb-mc-gold:2; cimb-mc-world:2
+N43,perbandingan,40,True,True,True,15219,18.6,cimb-mc-world:1; cimb-mc-gold:1; cimb-mc-gold:2; cimb-mc-world:2; cimb-mc-gold:2; cimb-mc-world:2; bca-kartu-kredit:1
+N44,perbandingan,1,False,False,False,324,21.8,zurich-autocillin-ikhlas:5
+N44,perbandingan,3,False,False,False,1083,19.3,zurich-autocillin-ikhlas:5; zurich-autocillin-ikhlas:6
+N44,perbandingan,5,False,False,False,1752,18.5,zurich-autocillin-ikhlas:5; zurich-autocillin-ikhlas:6; zurich-autocillin-ikhlas:4
+N44,perbandingan,10,False,False,False,3548,19.3,zurich-autocillin-ikhlas:5; zurich-autocillin-ikhlas:6; zurich-autocillin-ikhlas:4; zurich-motopro:5; zurich-autocillin-ikhlas:8; zurich-autocillin-ikhlas:5; zurich-autocillin-ikhlas:8
+N44,perbandingan,20,False,False,False,7356,22.5,zurich-autocillin-ikhlas:5; zurich-autocillin-ikhlas:6; zurich-autocillin-ikhlas:4; zurich-motopro:5; zurich-autocillin-ikhlas:8; zurich-autocillin-ikhlas:5; zurich-autocillin-ikhlas:11; zurich-autocillin-ikhlas:4; zurich-autocillin-ikhlas:1; zurich-autocillin-ikhlas:9; zurich-autocillin-ikhlas:2; zurich-motopro:6
+N44,perbandingan,40,False,False,False,14634,20.3,zurich-autocillin-ikhlas:5; zurich-autocillin-ikhlas:6; zurich-autocillin-ikhlas:4; zurich-motopro:5; zurich-autocillin-ikhlas:8; zurich-autocillin-ikhlas:5; zurich-autocillin-ikhlas:11; zurich-autocillin-ikhlas:1; zurich-autocillin-ikhlas:9; zurich-autocillin-ikhlas:2; zurich-motopro:6; zurich-autocillin-ikhlas:10; zurich-autocillin-ikhlas:3; zurich-autocillin-ikhlas:1; zurich-autocillin-ikhlas:11; zurich-motopro:7; zurich-autocillin-ikhlas:2; zurich-autocillin-ikhlas:3; zurich-motopro:5
+N45,perbandingan,1,False,False,False,307,22.9,zurich-motopro:6
+N45,perbandingan,3,False,False,False,1257,22.2,zurich-motopro:6; zurich-motopro:5
+N45,perbandingan,5,False,False,False,2012,20.0,zurich-motopro:6; zurich-motopro:5; zurich-motopro:1; zurich-motopro:1
+N45,perbandingan,10,False,False,False,4062,21.9,zurich-motopro:6; zurich-motopro:5; zurich-motopro:1; zurich-motopro:1; zurich-motopro:3
+N45,perbandingan,20,False,False,False,7912,22.9,zurich-motopro:6; zurich-motopro:5; zurich-motopro:1; zurich-motopro:3; zurich-autocillin-ikhlas:8; zurich-autocillin-ikhlas:6
+N45,perbandingan,40,True,True,True,14964,20.2,zurich-motopro:6; zurich-motopro:5; zurich-motopro:1; zurich-motopro:3; zurich-autocillin-ikhlas:8; zurich-autocillin-ikhlas:6; zurich-motopro:2; msig-kendaraan:5; zurich-motopro:4; zurich-autocillin-ikhlas:1; msig-kendaraan:6; zurich-motopro:5; zurich-autocillin-ikhlas:2; msig-kendaraan:4; bcainsurance-kendaraan:5; zurich-motopro:7; zurich-autocillin-ikhlas:8; zurich-autocillin-ikhlas:7; zurich-autocillin-ikhlas:4
+N46,perbandingan,1,False,False,False,370,19.9,astra-medis-bedah-plus:1
+N46,perbandingan,3,True,False,False,937,19.9,astra-medis-bedah-plus:1; astra-hospital-cash:3; astra-medis-bedah-plus:3
+N46,perbandingan,5,True,False,False,1427,19.0,astra-medis-bedah-plus:1; astra-hospital-cash:3; astra-medis-bedah-plus:3; astra-medis-bedah-plus:4
+N46,perbandingan,10,True,False,False,3314,22.3,astra-medis-bedah-plus:1; astra-hospital-cash:3; astra-medis-bedah-plus:3; astra-medis-bedah-plus:4; astra-medis-bedah-plus:3; astra-medis-bedah-plus:3; astra-hospital-cash:5; astra-medis-bedah-plus:2
+N46,perbandingan,20,True,True,False,6339,23.1,astra-medis-bedah-plus:1; astra-hospital-cash:3; astra-medis-bedah-plus:3; astra-medis-bedah-plus:4; astra-medis-bedah-plus:3; astra-hospital-cash:5; astra-medis-bedah-plus:2; astra-medis-bedah-plus:4; astra-medis-bedah-plus:1; astra-hospital-cash:4; astra-medis-bedah-plus:3; astra-hospital-cash:1; astra-hospital-cash:1
+N46,perbandingan,40,True,True,True,14069,21.8,astra-medis-bedah-plus:1; astra-hospital-cash:3; astra-medis-bedah-plus:3; astra-medis-bedah-plus:4; astra-medis-bedah-plus:3; astra-hospital-cash:5; astra-medis-bedah-plus:2; astra-medis-bedah-plus:4; astra-medis-bedah-plus:1; astra-hospital-cash:4; astra-medis-bedah-plus:3; astra-hospital-cash:1; astra-hospital-cash:1; astra-medis-bedah-plus:3; astra-hospital-cash:3; astra-hospital-cash:1; astra-medis-bedah-plus:1; astra-medis-bedah-plus:2; astra-hospital-cash:5; astra-hospital-cash:4; astra-medis-bedah-plus:2; astra-hospital-cash:2; astra-hospital-cash:2
+N47,perbandingan,1,False,False,False,384,23.3,chubb-prime-term:12
+N47,perbandingan,3,True,False,False,990,19.9,chubb-prime-term:12; hanwha-premier:3; hanwha-premier:4
+N47,perbandingan,5,True,False,False,1612,20.3,chubb-prime-term:12; hanwha-premier:3; hanwha-premier:4; hanwha-premier:4
+N47,perbandingan,10,True,False,False,3257,19.3,chubb-prime-term:12; hanwha-premier:3; hanwha-premier:4; hanwha-premier:4; hanwha-premier:8; hanwha-premier:1
+N47,perbandingan,20,True,False,False,7041,19.7,chubb-prime-term:12; hanwha-premier:3; hanwha-premier:4; hanwha-premier:4; hanwha-premier:8; hanwha-premier:1; hanwha-premier:7; hanwha-premier:7; chubb-prime-term:5; hanwha-premier:2; chubb-prime-term:4; chubb-prime-term:6; chubb-prime-term:4
+N47,perbandingan,40,True,False,False,14459,22.3,chubb-prime-term:12; hanwha-premier:3; hanwha-premier:4; hanwha-premier:4; hanwha-premier:8; hanwha-premier:1; hanwha-premier:7; hanwha-premier:7; chubb-prime-term:5; hanwha-premier:2; chubb-prime-term:4; chubb-prime-term:6; chubb-prime-term:4; chubb-proteksi-sehat:4; hanwha-premier:5; chubb-prime-term:11; hanwha-premier:5; chubb-prime-term:8; chubb-prime-term:7; chubb-prime-term:10; chubb-prime-term:13; chubb-prime-term:9; chubb-prime-term:7
+N48,perbandingan,1,False,False,False,323,20.5,greateastern-motor:1
+N48,perbandingan,3,True,True,True,1110,21.8,greateastern-motor:1; greateastern-motor:5; msig-kendaraan:2
+N48,perbandingan,5,True,True,True,1798,22.3,greateastern-motor:1; greateastern-motor:5; msig-kendaraan:2; greateastern-motor:3
+N48,perbandingan,10,True,True,True,4125,23.0,greateastern-motor:1; greateastern-motor:5; msig-kendaraan:2; greateastern-motor:3; msig-cyber:1; greateastern-motor:2
+N48,perbandingan,20,True,True,True,7788,22.4,greateastern-motor:1; greateastern-motor:5; msig-kendaraan:2; greateastern-motor:3; msig-cyber:1; greateastern-motor:2; msig-cyber:5; msig-kendaraan:6; greateastern-motor:4; greateastern-motor:2; greateastern-motor:6; zurich-autocillin-ikhlas:2; greateastern-motor:1; astra-medis-bedah-plus:2
+N48,perbandingan,40,True,True,True,14442,21.2,greateastern-motor:1; greateastern-motor:5; msig-kendaraan:2; greateastern-motor:3; msig-cyber:1; greateastern-motor:2; msig-cyber:5; msig-kendaraan:6; greateastern-motor:4; greateastern-motor:2; greateastern-motor:6; zurich-autocillin-ikhlas:2; greateastern-motor:1; astra-medis-bedah-plus:2; greateastern-motor:5; zurich-autocillin-ikhlas:8; chubb-prime-term:12; chubb-eaziguard:2; zurich-autocillin-ikhlas:8; chubb-proteksi-sehat:9; zurich-autocillin-ikhlas:3; msig-cyber:3; astra-medis-bedah-plus:3; greateastern-motor:3
+N49,perbandingan,1,False,False,False,371,22.8,raya-tabungan-raya:1
+N49,perbandingan,3,False,False,False,1096,19.9,raya-tabungan-raya:1; raya-tabungan-raya:2; raya-tabungan-kerjasama:1
+N49,perbandingan,5,False,False,False,1775,21.0,raya-tabungan-raya:1; raya-tabungan-raya:2; raya-tabungan-kerjasama:1; raya-tabungan-kerjasama:2
+N49,perbandingan,10,True,True,True,3441,21.3,raya-tabungan-raya:1; raya-tabungan-raya:2; raya-tabungan-kerjasama:1; raya-tabungan-kerjasama:2; bca-tahapan:1
+N49,perbandingan,20,True,True,True,7225,21.0,raya-tabungan-raya:1; raya-tabungan-raya:2; raya-tabungan-kerjasama:1; raya-tabungan-kerjasama:2; bca-tahapan:1; bca-tahapan:1; raya-tabungan-raya:3; bca-tahapan:2; raya-tabungan-kerjasama:4
+N49,perbandingan,40,True,True,True,13146,21.7,raya-tabungan-raya:1; raya-tabungan-raya:2; raya-tabungan-kerjasama:1; raya-tabungan-kerjasama:2; bca-tahapan:1; bca-tahapan:1; raya-tabungan-raya:3; bca-tahapan:2; raya-tabungan-kerjasama:4; raya-tabungan-kerjasama:5; raya-tabungan-raya:4; raya-tabungan-raya:4; raya-tabungan-raya:5
+N50,perbandingan,1,False,False,False,399,19.7,raya-tabungan-raya:1
+N50,perbandingan,3,False,False,False,941,21.5,raya-tabungan-raya:1; raya-tabungan-kerjasama:1; raya-tabungan-raya:2
+N50,perbandingan,5,False,False,False,1664,21.2,raya-tabungan-raya:1; raya-tabungan-kerjasama:1; raya-tabungan-raya:2; raya-tabungan-raya:4; raya-tabungan-raya:2
+N50,perbandingan,10,True,True,True,3560,18.7,raya-tabungan-raya:1; raya-tabungan-kerjasama:1; raya-tabungan-raya:2; raya-tabungan-raya:4; raya-tabungan-raya:2; bca-deposito:1; bca-deposito:1; raya-tabungan-kerjasama:2
+N50,perbandingan,20,True,True,True,7512,18.0,raya-tabungan-raya:1; raya-tabungan-kerjasama:1; raya-tabungan-raya:2; raya-tabungan-raya:4; bca-deposito:1; raya-tabungan-kerjasama:2; raya-tabungan-kerjasama:4; bca-deposito:2
+N50,perbandingan,40,True,True,True,13747,20.3,raya-tabungan-raya:1; raya-tabungan-kerjasama:1; raya-tabungan-raya:2; raya-tabungan-raya:4; bca-deposito:1; raya-tabungan-kerjasama:2; raya-tabungan-kerjasama:4; bca-deposito:2; bca-tahapan:1; raya-tabungan-raya:4; raya-tabungan-raya:3; raya-tabungan-kerjasama:3; raya-tabungan-kerjasama:5

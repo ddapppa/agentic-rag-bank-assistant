@@ -53,7 +53,16 @@ bawah) dan agen terakhir (nomor 5) menjawab semua soalnya satu kali. Yang diband
 jawaban benar dari 48 soal, dengan uji McNemar untuk melihat apakah selisihnya bisa jadi kebetulan.
 Perintah, alat, dan pencariannya tidak diubah.
 
-Soal disusun dan diperiksa ulang oleh AI (Claude) dengan membaca halaman PDF-nya, **belum diperiksa
+**Soal baru.** Soal lama ikut dipakai untuk memilih pengaturan pencarian. Karena itu dibuat 60 soal lain dalam bahasa
+sehari-hari (`data/eval/questions_new.csv`, kode N01 sampai N60): 38 fakta, 12 perbandingan, dan 10 yang harus ditolak.
+Soal ini dikunci sebelum pencarian yang baru diukur dan tidak dipakai untuk memilih pengaturan apa pun.
+
+Cara menilainya juga ditetapkan sebelum jawabannya diminta: versi nomor 3 dan nomor 6 di bawah menjawab semua soal baru satu
+kali dengan perintah yang sama. Yang dibandingkan adalah jumlah jawaban benar dari 50 soal (uji McNemar), jumlah penolakan yang
+berhasil dari 10 soal, dan panjang bacaannya. Versi nomor 6 baru menjadi pilihan utama kalau jawaban
+benarnya lebih banyak dan penolakannya tidak berkurang.
+
+Semua soal disusun dan diperiksa ulang oleh AI (Claude) dengan membaca halaman PDF-nya, **belum diperiksa
 manusia**. Hasil, nama pemeriksa, dan catatannya ada di kolom `status_cek`, `diperiksa_oleh`, dan
 `komentar_cek`. Karena pembuat dan pemeriksanya sama, kesalahan yang sama bisa lolos dua kali.
 
@@ -80,6 +89,8 @@ Semua versi diuji dengan soal yang sama:
    bukan dengan RAG yang memang tidak disuruh menghitung.
 4. Agen pertama, bebas mencari sampai 6 langkah.
 5. Agen yang pencariannya dibatasi, dibuat setelah langkah agen pertama dibaca.
+6. RAG nomor 3 yang membaca 40 potongan dan menyambung potongan yang bersebelahan (`rag_joined`). Sejauh ini baru
+   pencariannya yang diuji.
 
 Kalau agen ternyata tidak lebih baik, hasil itu tetap dilaporkan.
 

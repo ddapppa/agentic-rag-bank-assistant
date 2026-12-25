@@ -101,6 +101,8 @@ The 60 questions were written before the system was built: 48 can be answered fr
 
 **3. Questions that sound like the documents.** The questions were written while reading the documents, so they use the same terms. All of them were therefore rewritten in everyday Indonesian, and the rewriting was finished before the first measurement. "Endorsement fee", for example, became "the fee to change my data". The search then finds complete evidence for 39 instead of 44 questions, and for only 4 instead of 8 of the 10 comparisons. How this affects the final answers, and whether the agent copes better, has not been tested yet.
 
+A second search version, `joined`, reads 40 chunks instead of 20 and puts neighbouring chunks back together, so that table rows stay with their headings. On 50 new everyday questions that played no part in choosing any setting, evidence is complete for 46 instead of 43, for twice as much text. That gain is too small to be proven (p = 0.25), so this version will only replace the current search if the final answers improve as well. That test is still to come.
+
 **4. Answers that only look right.** The scoring program compares numbers and key words. Reading the answers showed that 4 of those marked correct were wrong, two of them from the agent. The corrections and reasons are in [`data/eval/answer_reviews.csv`](data/eval/answer_reviews.csv).
 
 **5. Text that is not where it seems to be.** Two PDFs store text of the neighbouring page outside the visible area, which would have led to wrong page numbers. That text is now removed. Pages with two columns are still mixed up when read by a program: the agent took a footnote about cash withdrawals for a condition of the late payment fee and got two questions wrong.
@@ -119,7 +121,7 @@ The tests use a fake LLM that deliberately answers without evidence, so they nee
 ## 7. Limitations
 
 - **Few questions, asked once each.** Differences of a few answers may be chance. The questions still need to be checked by a human.
-- **The settings were chosen with the same questions** that produced the results, so the numbers may be slightly optimistic. When the search settings are chosen on one half of the questions and tested on the other, evidence is complete for 88% instead of 92%.
+- **The settings were chosen with the same questions** that produced the results, so the numbers may be slightly optimistic. On 50 new questions, written later by the same AI assistant in everyday Indonesian, the search finds complete evidence for 86% instead of 92%. Answers to the new questions have not been tested yet.
 - **Only one small model was tested.** A larger one may use its tools better.
 - **Tables stored as pictures cannot be read**, for example the fee tables of the CIMB Niaga cards.
 - **Documents were downloaded on 25 December 2026.** Fees and interest rates change.
