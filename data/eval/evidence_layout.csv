@@ -9,3 +9,6 @@ Q36,Biaya Penutupan Rekening Rp50.000 | Biaya Penutupan Rekening Rp0
 Q38,31 (tiga puluh satu) hari kalender | Grace Period 30 hari | (Grace Period) 30 hari kalender
 Q41,"Kehilangan total: 10% dari nilai klaim | Kerugian Total 5% dari nilai klaim, minimal Rp1.000.000"
 Q44,1% dari total tagihan dan tidak melebihi Rp100.000
+N15,Minimal Setoran Awal Rp. 100.000
+N16,Saldo Minimum Harian Rp. 5.000.000
+N38,Konsultasi Dokter + Obat Per kunjungan Maksimum 1 kunjungan per hari 80.000

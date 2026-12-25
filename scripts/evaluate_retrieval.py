@@ -33,6 +33,16 @@ def timed_search(retriever: Retriever, question: str, k: int) -> tuple[list[Chun
     return chunks, round((time.perf_counter() - start) * 1000, 1)
 
 
+def summarize(detail: pd.DataFrame) -> pd.DataFrame:
+    """Persen soal yang berhasil dan rata-rata panjang bacaannya, untuk semua soal lalu per jenis soal."""
+    rows = pd.concat([detail.assign(tipe="semua"), detail.sort_values("tipe", kind="stable")])
+    groups = rows.groupby(["tipe", "k"], sort=False)
+    summary = groups[MEASURES].mean().mul(100).round(1)
+    summary.insert(0, "jumlah_soal", groups.size())
+    summary["huruf"] = groups["huruf"].mean().round().astype(int)
+    return summary.reset_index()
+
+
 def main(version: config.SearchVersion, everyday: bool, new: bool) -> None:
     questions = load_questions(everyday, new, version.layout)
     questions = questions[questions["tipe"] != "tidak_ada_jawaban"]
@@ -52,12 +62,7 @@ def main(version: config.SearchVersion, everyday: bool, new: bool) -> None:
                          "huruf": sum(len(chunk.teks) for chunk in chunks), "milidetik": milliseconds,
                          "ditemukan": "; ".join(f"{c.doc_id}:{c.halaman}" for c in chunks)})
     detail = pd.DataFrame(rows)
-
-    per_type = detail.groupby(["tipe", "k"])[MEASURES].mean()
-    overall = pd.concat({"semua": detail.groupby("k")[MEASURES].mean()}, names=["tipe"])
-    summary = pd.concat([overall, per_type]).mul(100).round(1).reset_index()
-    summary.insert(2, "jumlah_soal", summary["tipe"].map(questions["tipe"].value_counts()).fillna(len(questions)).astype(int))
-    summary["huruf"] = summary["k"].map(detail.groupby("k")["huruf"].mean()).round().astype(int)
+    summary = summarize(detail)
 
     config.TABLES_DIR.mkdir(parents=True, exist_ok=True)
     table = f"retrieval_{version.name}" + ("_everyday" if everyday else "_new" if new else "")

@@ -27,7 +27,7 @@
 - **All 12 questions that should be refused were refused**, by every version. They ask for facts that are not in the documents or for personal financial advice.
 - **The agent did not beat plain RAG:** 41 vs. 42 correct answers, with twice the answer time and 2.6 times the input tokens.
 - **The simplest search improvement mattered most.** Writing the product name at the start of every text chunk raised the number of questions with complete evidence from 20 to 35.
-- **Everyday wording is a weak spot.** When the same questions are asked without the documents' own terms, the search finds complete evidence for 39 questions instead of 44.
+- **Everyday wording is a weak spot.** When the same questions are asked without the documents' own terms, the search finds complete evidence for 39 questions instead of 44. A newer search version closes this gap; its answers have not been tested yet ([details](#5-what-nearly-went-wrong)).
 - **Free to run:** Gemini's free tier for the answers, a small search model on the CPU for everything else.
 
 ---
@@ -101,11 +101,20 @@ The 60 questions were written before the system was built: 48 can be answered fr
 
 **3. Questions that sound like the documents.** The questions were written while reading the documents, so they use the same terms. All of them were therefore rewritten in everyday Indonesian, and the rewriting was finished before the first measurement. "Endorsement fee", for example, became "the fee to change my data". The search then finds complete evidence for 39 instead of 44 questions, and for only 4 instead of 8 of the 10 comparisons. How this affects the final answers, and whether the agent copes better, has not been tested yet.
 
-A second search version, `joined`, reads 40 chunks instead of 20 and puts neighbouring chunks back together, so that table rows stay with their headings. On 50 new everyday questions that played no part in choosing any setting, evidence is complete for 46 instead of 43, for twice as much text. That gain is too small to be proven (p = 0.25), so this version will only replace the current search if the final answers improve as well. That test is still to come.
+Three newer search versions were then measured on 50 new everyday questions that played no part in choosing any setting:
+
+| Search version | Complete evidence (of 50) | Text per question |
+|---|---|---|
+| `improved`, used in the results above | 43 | 6,900 characters |
+| `joined`: reads twice as many chunks and puts neighbours back together | 46 | 13,900 |
+| `layout`: the same, but tables and columns are read cell by cell | 48 | 13,900 |
+| `full_document`: reads the whole document of every product named in the question | **50** | 21,000 |
+
+The step from 43 to 50 is unlikely to be chance (McNemar test, p = 0.016). But complete evidence does not guarantee a correct answer, so a newer version will only replace the current search if the final answers improve as well. That test is still to come.
 
 **4. Answers that only look right.** The scoring program compares numbers and key words. Reading the answers showed that 4 of those marked correct were wrong, two of them from the agent. The corrections and reasons are in [`data/eval/answer_reviews.csv`](data/eval/answer_reviews.csv).
 
-**5. Text that is not where it seems to be.** Two PDFs store text of the neighbouring page outside the visible area, which would have led to wrong page numbers. That text is now removed. Pages with two columns are still mixed up when read by a program: the agent took a footnote about cash withdrawals for a condition of the late payment fee and got two questions wrong.
+**5. Text that is not where it seems to be.** Two PDFs store text of the neighbouring page outside the visible area, which would have led to wrong page numbers. That text is now removed. A normal PDF reader also mixes neighbouring columns: the agent took a footnote about cash withdrawals for a condition of the late payment fee and got two questions wrong. [`src/layout.py`](src/layout.py) now rebuilds each page from the position of its words and table lines. Only the `layout` and `full_document` versions use it, so the results in section 4 still contain these mistakes.
 
 ## 6. App and Monitoring
 
@@ -136,6 +145,7 @@ This is a learning project. It is not financial advice and is not affiliated wit
 ├── app/                  # FastAPI app: chat page, API, monitoring, privacy
 ├── src/                  # Everything the app and the experiments share
 │   ├── documents.py          # Downloads and reads the PDFs
+│   ├── layout.py             # Keeps table cells and text columns apart
 │   ├── chunks.py             # Splits pages into chunks
 │   ├── retrieval.py          # Meaning, keyword and hybrid search
 │   ├── rag.py                # One search, one answer

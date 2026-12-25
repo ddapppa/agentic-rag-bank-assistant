@@ -1,4 +1,8 @@
-"""Ukuran ketepatan pencarian dokumen dan sitasi."""
+"""Ukuran ketepatan pencarian dokumen dan sitasi, dan uji selisih dua versi."""
+
+from math import comb
+
+import pandas as pd
 
 from src.chunks import Chunk
 from src.questions import parse_quotes, parse_sources
@@ -16,7 +20,7 @@ def score_retrieval(question, chunks: list[Chunk]) -> dict[str, bool]:
     needed = required_pages(question)
     found_docs = {chunk.doc_id for chunk in chunks}
     found_pages = {(chunk.doc_id, chunk.halaman) for chunk in chunks}
-    # Kalimat yang sama di dokumen produk lain tidak dihitung sebagai bukti.
+    # Kalimat yang sama di dokumen produk lain tidak dihitung sebagai bukti. Garis pemisah sel tabel (|) diabaikan.
     needed_docs = {doc_id for doc_id, _ in needed}
     texts = [" ".join(chunk.teks.replace(" | ", " ").split()).lower() for chunk in chunks if chunk.doc_id in needed_docs]
     return {
@@ -32,3 +36,14 @@ def citation_correct(question, cited: list[tuple[str, int]]) -> bool:
     allowed = {(doc_id, page) for doc_id, pages in needed for page in pages}
     complete = all(any((doc_id, page) in cited for page in pages) for doc_id, pages in needed)
     return complete and set(cited) <= allowed
+
+
+def mcnemar(before: pd.Series, after: pd.Series) -> tuple[int, int, float]:
+    """Jumlah soal yang membaik, yang memburuk, dan nilai p uji McNemar.
+
+    Nilai p adalah peluang munculnya selisih sebesar itu kalau kedua versi sebenarnya sama baik.
+    """
+    better, worse = int((after & ~before).sum()), int((before & ~after).sum())
+    changed = better + worse
+    p_value = min(1, 2 * sum(comb(changed, i) for i in range(min(better, worse) + 1)) / 2**changed)
+    return better, worse, p_value

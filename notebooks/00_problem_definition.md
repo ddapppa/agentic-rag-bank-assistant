@@ -48,19 +48,12 @@ Karena disusun sambil membaca dokumennya, kata-kata soal ini mirip isi dokumen. 
 sistem juga paham bahasa sehari-hari, semua soal ditulis ulang di `data/eval/questions_everyday.csv`
 dengan jawaban dan bukti yang sama. Versi ini dibuat belakangan, tetapi selesai sebelum diukur.
 
-Cara menilai soal bahasa sehari-hari ditetapkan sebelum jawabannya diminta: RAG terbaik (nomor 3 di
-bawah) dan agen terakhir (nomor 5) menjawab semua soalnya satu kali. Yang dibandingkan adalah jumlah
-jawaban benar dari 48 soal, dengan uji McNemar untuk melihat apakah selisihnya bisa jadi kebetulan.
-Perintah, alat, dan pencariannya tidak diubah.
-
 **Soal baru.** Soal lama ikut dipakai untuk memilih pengaturan pencarian. Karena itu dibuat 60 soal lain dalam bahasa
 sehari-hari (`data/eval/questions_new.csv`, kode N01 sampai N60): 38 fakta, 12 perbandingan, dan 10 yang harus ditolak.
 Soal ini dikunci sebelum pencarian yang baru diukur dan tidak dipakai untuk memilih pengaturan apa pun.
 
-Cara menilainya juga ditetapkan sebelum jawabannya diminta: versi nomor 3 dan nomor 6 di bawah menjawab semua soal baru satu
-kali dengan perintah yang sama. Yang dibandingkan adalah jumlah jawaban benar dari 50 soal (uji McNemar), jumlah penolakan yang
-berhasil dari 10 soal, dan panjang bacaannya. Versi nomor 6 baru menjadi pilihan utama kalau jawaban
-benarnya lebih banyak dan penolakannya tidak berkurang.
+Versi nomor 7 dan 8 di bawah memakai teks halaman yang disusun ulang, jadi 13 kutipan bukti disesuaikan di
+`data/eval/evidence_layout.csv`. Fakta dan kunci jawabannya tidak berubah.
 
 Semua soal disusun dan diperiksa ulang oleh AI (Claude) dengan membaca halaman PDF-nya, **belum diperiksa
 manusia**. Hasil, nama pemeriksa, dan catatannya ada di kolom `status_cek`, `diperiksa_oleh`, dan
@@ -89,10 +82,32 @@ Semua versi diuji dengan soal yang sama:
    bukan dengan RAG yang memang tidak disuruh menghitung.
 4. Agen pertama, bebas mencari sampai 6 langkah.
 5. Agen yang pencariannya dibatasi, dibuat setelah langkah agen pertama dibaca.
-6. RAG nomor 3 yang membaca 40 potongan dan menyambung potongan yang bersebelahan (`rag_joined`). Sejauh ini baru
-   pencariannya yang diuji.
+6. RAG nomor 3 yang membaca 40 potongan dan menyambung potongan yang bersebelahan (`rag_joined`).
+7. RAG nomor 6 yang halamannya dibaca per sel tabel dan per kolom (`rag_layout`).
+8. RAG nomor 7 yang membaca seluruh dokumen dari produk yang disebut di pertanyaan (`rag_full_document`).
 
-Kalau agen ternyata tidak lebih baik, hasil itu tetap dilaporkan.
+Nomor 6 sampai 8 sejauh ini baru diuji pencariannya. Kalau agen ternyata tidak lebih baik, hasil itu tetap dilaporkan.
+
+## Rencana uji jawaban berikutnya
+Ditulis 25 Desember 2026, sebelum satu pun jawaban dari nomor 6 sampai 8 diminta. Rencana sebelumnya, membandingkan nomor 3
+dengan nomor 6, diganti karena nomor 7 dan 8 menemukan bukti yang lebih lengkap. Perintah untuk LLM sama dengan nomor 3.
+
+1. **Memilih versi dengan 60 soal lama.** Nomor 7 dan 8 menjawab semua soal satu kali. Yang dipilih adalah yang jawaban
+   benarnya lebih banyak dan tetap menolak 12 dari 12 soal. Kalau seri, yang dipilih nomor 7 karena bacaannya lebih pendek.
+   Targetnya **44 dari 48 (92%)**. Sebelumnya 42.
+2. **Paling banyak satu kali perbaikan.** Kalau masih ada kesalahan yang penyebabnya umum, versi terpilih boleh diperbaiki dan
+   diuji lagi dengan soal lama.
+3. **Menilai dengan 60 soal baru.** Versi terpilih dan nomor 3 menjawab semua soal satu kali. Targetnya **46 dari 50 (92%)**, dan
+   selisihnya diperiksa dengan uji McNemar. Versi terpilih dipakai di aplikasi kalau jawaban benarnya lebih banyak daripada
+   nomor 3 dan penolakannya tidak berkurang. Setelah langkah ini tidak ada yang diubah lagi.
+4. **Bahasa sehari-hari.** Versi terpilih dan nomor 3 menjawab soal lama yang ditulis ulang. Agen (nomor 5) menyusul di hari
+   berikutnya karena jatah gratisnya 500 permintaan per hari. Langkah 1 sampai 4 memakai sekitar 410.
+
+Angka dari soal lama bisa terlalu bagus, karena soal itu juga dipakai untuk mencari penyebab kesalahan. **Yang dilaporkan sebagai
+kemampuan sistem adalah hasil di soal baru**, tercapai atau tidak targetnya.
+
+Agen masih memakai pencarian nomor 2. Kalau versi terpilih mengalahkannya, itu belum berarti RAG lebih baik daripada agen, karena
+bacaan keduanya berbeda.
 
 ## Batasan
 - Asisten ini bukan penasihat keuangan. Ia boleh membandingkan fakta, tetapi tidak menyarankan
@@ -102,6 +117,7 @@ Kalau agen ternyata tidak lebih baik, hasil itu tetap dilaporkan.
   tabel manfaat Hanwha. Tidak ada soal yang diambil dari sana.
 - Sebagian halaman berkolom dua, sehingga kalimatnya tercampur saat dibaca program. Akibatnya nyata:
   di dokumen Kartu Kredit BCA, catatan biaya tarik tunai "untuk jenis kartu (A) & (G)" terbaca tepat
-  sebelum aturan denda keterlambatan, dan agen mengira denda itu hanya untuk dua jenis kartu.
+  sebelum aturan denda keterlambatan, dan agen mengira denda itu hanya untuk dua jenis kartu. Nomor 7 dan 8
+  sudah membaca kolom dan sel tabel secara terpisah, nomor 1 sampai 6 belum.
 - Dua dokumen Astra Life menyimpan isi halaman sebelahnya di luar area yang tampak. Teks itu dibuang
   saat membaca PDF, supaya nomor halaman yang disebut tidak salah.
