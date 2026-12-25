@@ -11,14 +11,18 @@ from src.documents import X_TOLERANCE_RATIO, visible_part
 QUOTE_SEPARATOR = " | "
 
 
-def load_questions(everyday: bool = False) -> pd.DataFrame:
+def load_questions(everyday: bool = False, new: bool = False) -> pd.DataFrame:
     """Membaca soal. Kolom kosong menjadi teks kosong, bukan NaN.
 
     everyday mengganti teks pertanyaannya dengan versi bahasa sehari-hari. Kunci dan buktinya tetap sama.
+    new membaca 60 soal lain (N01-N60) yang dikunci sebelum pencarian versi "joined" diukur.
     """
-    questions = pd.read_csv(config.QUESTIONS_CSV, dtype=str).fillna("")
+    if everyday and new:
+        raise ValueError("Soal baru sudah ditulis dalam bahasa sehari-hari, jadi tidak punya versi everyday")
+    path = config.NEW_QUESTIONS_CSV if new else config.QUESTIONS_CSV
+    questions = pd.read_csv(path, dtype=str).fillna("")
     if questions["id"].duplicated().any():
-        raise ValueError("Ada nomor soal yang kembar di questions.csv")
+        raise ValueError(f"Ada nomor soal yang kembar di {path.name}")
     if everyday:
         wording = pd.read_csv(config.EVERYDAY_QUESTIONS_CSV, dtype=str).set_index("id")["pertanyaan"]
         questions["pertanyaan"] = [wording[question_id] for question_id in questions["id"]]

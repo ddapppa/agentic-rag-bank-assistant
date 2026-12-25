@@ -3,12 +3,14 @@
 Cara pakai (dari folder utama proyek, setelah build_index.py dan mengisi .env):
     python scripts/evaluate_answers.py --sistem agent                   semua soal
     python scripts/evaluate_answers.py --sistem agent --sehari-hari     soal yang sama dalam bahasa sehari-hari
+    python scripts/evaluate_answers.py --sistem agent --soal-baru       60 soal lain (N01-N60)
     python scripts/evaluate_answers.py --sistem agent --soal Q01 Q36    soal tertentu, untuk percobaan (tabel tidak disimpan)
 
 Jawaban LLM disimpan di data/processed/llm_cache/. Kalau kuota gratis habis di tengah jalan,
 jalankan lagi besok: soal yang sudah dijawab tidak diminta ulang.
 Nilai dari program bisa dikoreksi lewat data/eval/answer_reviews.csv, lengkap dengan alasannya.
 Hasil: reports/tables/<sistem>.csv dan <sistem>_per_question.csv, dengan akhiran _everyday untuk bahasa sehari-hari
+dan _new untuk soal baru
 """
 
 import argparse
@@ -85,8 +87,8 @@ def summarize(detail: pd.DataFrame, model: str) -> pd.DataFrame:
     return table.assign(model=model)
 
 
-def main(name: str, chosen: list[str] | None, everyday: bool) -> None:
-    questions = load_questions(everyday)
+def main(name: str, chosen: list[str] | None, everyday: bool, new: bool) -> None:
+    questions = load_questions(everyday, new)
     if chosen:
         questions = questions[questions["id"].isin(chosen)]
     try:
@@ -109,7 +111,7 @@ def main(name: str, chosen: list[str] | None, everyday: bool) -> None:
     summary = summarize(detail, llm.name)
     if not chosen:
         config.TABLES_DIR.mkdir(parents=True, exist_ok=True)
-        table = f"{name}_everyday" if everyday else name
+        table = name + ("_everyday" if everyday else "_new" if new else "")
         summary.to_csv(config.TABLES_DIR / f"{table}.csv", index=False)
         detail.to_csv(config.TABLES_DIR / f"{table}_per_question.csv", index=False)
 
@@ -118,6 +120,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--soal", nargs="+", help="hanya menguji soal dengan kode ini, contoh: Q01 Q36")
     parser.add_argument("--sistem", choices=SYSTEMS, required=True, help="sistem yang diuji")
-    parser.add_argument("--sehari-hari", action="store_true", help="memakai soal versi bahasa sehari-hari")
+    question_set = parser.add_mutually_exclusive_group()
+    question_set.add_argument("--sehari-hari", action="store_true", help="memakai soal versi bahasa sehari-hari")
+    question_set.add_argument("--soal-baru", action="store_true", help="memakai 60 soal baru (N01-N60)")
     arguments = parser.parse_args()
-    main(arguments.sistem, arguments.soal, arguments.sehari_hari)
+    main(arguments.sistem, arguments.soal, arguments.sehari_hari, arguments.soal_baru)

@@ -15,6 +15,7 @@ DOWNLOADS_CSV = DATA_DIR / "downloads.csv"        # catatan unduhan (dibuat otom
 PAGES_JSONL = PROCESSED_DIR / "pages.jsonl"       # isi PDF, satu baris per halaman
 QUESTIONS_CSV = EVAL_DIR / "questions.csv"         # soal uji, jawaban benar, dan halaman sumbernya
 EVERYDAY_QUESTIONS_CSV = EVAL_DIR / "questions_everyday.csv"   # soal yang sama dalam bahasa sehari-hari
+NEW_QUESTIONS_CSV = EVAL_DIR / "questions_new.csv"     # soal baru, tidak dipakai untuk memilih pengaturan
 ANSWER_REVIEWS_CSV = EVAL_DIR / "answer_reviews.csv"  # koreksi nilai setelah jawabannya dibaca
 INDEX_DIR = PROCESSED_DIR / "index"                # indeks pencarian (dibuat scripts/build_index.py)
 TABLES_DIR = ROOT_DIR / "reports" / "tables"
@@ -35,6 +36,8 @@ class SearchVersion:
     product_name: bool      # nama perusahaan dan produk ditulis di awal tiap potongan
     hybrid: bool            # pencarian makna digabung dengan pencarian kata (BM25)
     top_k: int              # jumlah potongan yang diberikan ke LLM
+    join_neighbors: bool = False    # potongan yang bersebelahan disambung lagi sebelum diberikan ke LLM
+    index_from: str = ""            # memakai indeks versi lain yang potongannya sama
 
 
 VERSIONS = {
@@ -42,6 +45,7 @@ VERSIONS = {
     for version in [
         SearchVersion("baseline", 800, 150, product_name=False, hybrid=False, top_k=5),
         SearchVersion("improved", 400, 80, product_name=True, hybrid=True, top_k=20),
+        SearchVersion("joined", 400, 80, product_name=True, hybrid=True, top_k=40, join_neighbors=True, index_from="improved"),
     ]
 }
 

@@ -33,4 +33,4 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--versi", choices=config.VERSIONS, help="kosongkan untuk membuat semua versi")
     chosen = parser.parse_args().versi
-    main([chosen] if chosen else list(config.VERSIONS))
+    main([chosen] if chosen else [name for name, version in config.VERSIONS.items() if not version.index_from])

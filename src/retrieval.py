@@ -14,7 +14,7 @@ from rank_bm25 import BM25Okapi
 from sentence_transformers import SentenceTransformer
 
 from src import config
-from src.chunks import Chunk, build_chunks
+from src.chunks import Chunk, build_chunks, join_chunks
 from src.documents import load_documents, load_pages
 
 RRF_CONSTANT = 60      # nilai baku untuk penggabungan peringkat
@@ -119,6 +119,40 @@ class HybridRetriever:
         return take_best(self.index.chunks, ranking, k, doc_ids)
 
 
+class JoiningRetriever:
+    """Menyambung lagi potongan hasil pencarian yang bersebelahan.
+
+    Potongan kecil mudah dicari, tetapi baris tabel bisa terpisah dari judul kolomnya. Setelah disambung, LLM membaca
+    bagian yang utuh dan tidak membaca baris yang sama dua kali.
+    """
+
+    def __init__(self, retriever: Retriever, chunks: list[Chunk]):
+        self.retriever = retriever
+        self.chunks = chunks
+        self.positions = {chunk.chunk_id: position for position, chunk in enumerate(chunks)}
+
+    def search(self, question: str, k: int, doc_ids: set[str] | None = None) -> list[SearchResult]:
+        """k adalah jumlah potongan yang dicari. Setelah disambung, jumlah bacaannya lebih sedikit."""
+        scores = {self.positions[result.chunk.chunk_id]: result.skor for result in self.retriever.search(question, k, doc_ids)}
+        passages = [SearchResult(join_chunks([self.chunks[position] for position in run]),
+                                 max(scores[position] for position in run if position in scores))
+                    for run in neighbor_runs(self.chunks, list(scores))]
+        return sorted(passages, key=lambda passage: -passage.skor)
+
+
+def neighbor_runs(chunks: list[Chunk], positions: list[int]) -> list[list[int]]:
+    """Mengelompokkan posisi yang bersebelahan di halaman yang sama. Celah satu potongan ikut diisi."""
+    runs: list[list[int]] = []
+    for position in sorted(positions):
+        previous = runs[-1][-1] if runs else None
+        if (previous is not None and position - previous <= 2
+                and (chunks[previous].doc_id, chunks[previous].halaman) == (chunks[position].doc_id, chunks[position].halaman)):
+            runs[-1].extend(range(previous + 1, position + 1))
+        else:
+            runs.append([position])
+    return runs
+
+
 def take_best(chunks: list[Chunk], ranking: list[tuple[int, float]], k: int, doc_ids: set[str] | None) -> list[SearchResult]:
     """Mengambil k hasil teratas dari pasangan (posisi, skor) yang sudah berurutan."""
     results = [SearchResult(chunks[position], score) for position, score in ranking
@@ -139,7 +173,7 @@ def fuse_rankings(orders: list, size: int) -> np.ndarray:
 
 
 def index_folder(version: config.SearchVersion) -> Path:
-    return config.INDEX_DIR / version.name
+    return config.INDEX_DIR / (version.index_from or version.name)
 
 
 def document_titles() -> dict[str, str]:
@@ -159,4 +193,5 @@ def load_retriever(version: config.SearchVersion) -> Retriever:
     if not folder.exists():
         raise MissingIndexError(f"Indeks {version.name} belum ada. Jalankan: python scripts/build_index.py --versi {version.name}")
     index = DenseIndex.load(folder)
-    return (HybridRetriever if version.hybrid else DenseRetriever)(Embedder(), index)
+    retriever = (HybridRetriever if version.hybrid else DenseRetriever)(Embedder(), index)
+    return JoiningRetriever(retriever, index.chunks) if version.join_neighbors else retriever

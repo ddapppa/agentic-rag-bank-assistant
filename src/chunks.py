@@ -3,7 +3,7 @@
 Potongan tidak pernah melewati batas halaman, supaya nomor halaman yang disebut selalu tepat.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import pandas as pd
 
@@ -51,6 +51,20 @@ def build_chunks(pages: pd.DataFrame, size: int, overlap: int, titles: dict[str,
         for page in pages.itertuples()
         for number, piece in enumerate(split_text(page.teks, size, overlap))
     ]
+
+
+def join_chunks(chunks: list[Chunk]) -> Chunk:
+    """Menyambung potongan yang berurutan di satu halaman. Baris yang diulang (overlap) hanya ditulis sekali."""
+    first, last = chunks[0], chunks[-1]
+    if first is last:
+        return first
+    lines = first.teks.split("\n")
+    for chunk in chunks[1:]:
+        following = chunk.teks.split("\n")
+        repeated = next(size for size in range(min(len(lines), len(following)), -1, -1)
+                        if lines[len(lines) - size:] == following[:size])
+        lines += following[repeated:]
+    return replace(first, chunk_id=f"{first.chunk_id}-{last.chunk_id.rsplit(':', 1)[1]}", teks="\n".join(lines))
 
 
 def _length(lines: list[str]) -> int:
