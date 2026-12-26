@@ -145,10 +145,14 @@ class JoiningRetriever:
 
 
 class ProductNames:
-    """Mengenali dokumen yang nama perusahaan atau produknya disebut di pertanyaan, tanpa LLM."""
+    """Mengenali dokumen yang nama perusahaan atau produknya disebut di pertanyaan, tanpa LLM.
 
-    def __init__(self, chunks: list[Chunk]):
+    products berisi nama produk tiap dokumen, tanpa nama perusahaannya.
+    """
+
+    def __init__(self, chunks: list[Chunk], products: dict[str, str]):
         self.titles = {chunk.doc_id: set(tokenize(chunk.judul)) for chunk in chunks}
+        self.products = {doc_id: tokenize(product) for doc_id, product in products.items()}
         vocabulary = defaultdict(set)
         for chunk in chunks:
             vocabulary[chunk.doc_id].update(tokenize(chunk.teks_cari))
@@ -161,10 +165,21 @@ class ProductNames:
 
         "Kartu Kredit BCA" cocok dengan semua dokumen BCA, tetapi yang dipilih hanya dokumen kartu kreditnya, karena kata
         yang cocok di dokumen BCA lain hanya sebagian dari itu.
+
+        Produk yang namanya tertulis lengkap didahulukan. Tanpa aturan ini, "Tabungan Raya dari Bank Raya" cocok dengan
+        dua tabungan milik Bank Raya, dan angkanya bisa diambil dari produk yang salah.
         """
-        words = set(tokenize(question))
-        matches = {doc_id: title & words for doc_id, title in self.titles.items() if title & words & self.distinctive}
-        return [doc_id for doc_id, found in matches.items() if not any(found < other for other in matches.values())]
+        words = tokenize(question)
+        matches = {doc_id: title & set(words) for doc_id, title in self.titles.items() if title & set(words) & self.distinctive}
+        written = {doc_id for doc_id in matches if contains(words, self.products[doc_id])}
+
+        def beaten(doc_id: str, other: str) -> bool:
+            if doc_id in written and self.products[doc_id] != self.products[other]:
+                return False
+            tie = matches[doc_id] == matches[other]
+            return matches[doc_id] < matches[other] or (tie and other in written and doc_id not in written)
+
+        return [doc_id for doc_id in matches if not any(beaten(doc_id, other) for other in matches)]
 
 
 class WholeDocumentRetriever:
@@ -174,9 +189,9 @@ class WholeDocumentRetriever:
     produk yang disebut, atau dokumennya terlalu banyak untuk dibaca semua, dipakai pencarian biasa.
     """
 
-    def __init__(self, retriever: Retriever, chunks: list[Chunk]):
+    def __init__(self, retriever: Retriever, chunks: list[Chunk], products: dict[str, str]):
         self.retriever = retriever
-        self.names = ProductNames(chunks)
+        self.names = ProductNames(chunks, products)
         self.pages = defaultdict(list)
         for (doc_id, _), page in groupby(chunks, key=lambda chunk: (chunk.doc_id, chunk.halaman)):
             self.pages[doc_id].append(join_chunks(list(page)))
@@ -214,6 +229,11 @@ def tokenize(text: str) -> list[str]:
     return re.findall(r"\w+", text.lower())
 
 
+def contains(words: list[str], phrase: list[str]) -> bool:
+    """Apakah kata-kata phrase muncul berurutan di dalam words."""
+    return any(words[start:start + len(phrase)] == phrase for start in range(len(words)))
+
+
 def fuse_rankings(orders: list, size: int) -> np.ndarray:
     """Skor gabungan tiap potongan dari beberapa urutan. Setiap urutan memuat semua posisi, terbaik lebih dulu."""
     scores = np.zeros(size)
@@ -228,6 +248,11 @@ def index_folder(version: config.SearchVersion) -> Path:
 
 def document_titles() -> dict[str, str]:
     return {row.doc_id: f"{row.perusahaan} {row.produk}" for row in load_documents().itertuples()}
+
+
+def product_names() -> dict[str, str]:
+    """Nama produk tanpa keterangan dalam kurung: "Tabungan Raya (Perseorangan)" menjadi "Tabungan Raya"."""
+    return {row.doc_id: re.sub(r"\s*\(.*?\)", "", row.produk) for row in load_documents().itertuples()}
 
 
 def build_index(version: config.SearchVersion, embedder: Embedder) -> DenseIndex:
@@ -246,4 +271,4 @@ def load_retriever(version: config.SearchVersion) -> Retriever:
     retriever = (HybridRetriever if version.hybrid else DenseRetriever)(Embedder(), index)
     if version.join_neighbors:
         retriever = JoiningRetriever(retriever, index.chunks)
-    return WholeDocumentRetriever(retriever, index.chunks) if version.whole_documents else retriever
+    return WholeDocumentRetriever(retriever, index.chunks, product_names()) if version.whole_documents else retriever

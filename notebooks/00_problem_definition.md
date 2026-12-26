@@ -106,6 +106,16 @@ dengan nomor 6, diganti karena nomor 7 dan 8 menemukan bukti yang lebih lengkap.
 Angka dari soal lama bisa terlalu bagus, karena soal itu juga dipakai untuk mencari penyebab kesalahan. **Yang dilaporkan sebagai
 kemampuan sistem adalah hasil di soal baru**, tercapai atau tidak targetnya.
 
+**Jalannya rencana, 26 Desember 2026:**
+
+- **Langkah 1.** Nomor 7 benar di 47 dari 48 soal lama dan nomor 8 di 48. Keduanya menolak 12 dari 12 soal. Yang terpilih
+  nomor 8. Semua jawabannya dibaca, dan tidak ada nilai dari program yang perlu dikoreksi.
+- **Langkah 2.** Jawaban nomor 8 tidak ada yang salah, tetapi halaman yang disebutnya hanya tepat di 44 dari 48 soal. Dua di
+  antaranya (Q12 dan Q36) terjadi karena Tabungan Kerjasama ikut dibaca padahal yang ditanya Tabungan Raya, sama-sama milik
+  Bank Raya. Di Q36 angkanya bahkan diambil dari produk yang salah, dan hanya kebetulan sama. Sejak itu, produk yang namanya
+  tertulis lengkap di pertanyaan didahulukan. Hasilnya: 48 jawaban benar dan 46 halaman tepat. **Versi ini dikunci sebelum
+  menjawab satu pun soal baru.**
+
 Agen masih memakai pencarian nomor 2. Kalau versi terpilih mengalahkannya, itu belum berarti RAG lebih baik daripada agen, karena
 bacaan keduanya berbeda.
 
