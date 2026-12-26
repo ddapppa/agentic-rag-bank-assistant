@@ -1,6 +1,6 @@
 """Ukuran ketepatan pencarian dokumen dan sitasi, dan uji selisih dua versi."""
 
-from math import comb
+from math import comb, sqrt
 
 import pandas as pd
 
@@ -47,3 +47,15 @@ def mcnemar(before: pd.Series, after: pd.Series) -> tuple[int, int, float]:
     changed = better + worse
     p_value = min(1, 2 * sum(comb(changed, i) for i in range(min(better, worse) + 1)) / 2**changed)
     return better, worse, p_value
+
+
+def confidence_interval(correct: int, total: int) -> tuple[float, float]:
+    """Rentang 95% (cara Wilson) untuk bagian jawaban yang benar.
+
+    Soal uji hanya contoh dari semua pertanyaan yang mungkin. Dengan soal lain yang sejenis, nilainya kemungkinan besar
+    ada di dalam rentang ini.
+    """
+    z = 1.96
+    share, spread = correct / total, z**2 / total
+    margin = z * sqrt(share * (1 - share) / total + spread / (4 * total))
+    return (share + spread / 2 - margin) / (1 + spread), (share + spread / 2 + margin) / (1 + spread)

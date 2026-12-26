@@ -262,13 +262,19 @@ def build_index(version: config.SearchVersion, embedder: Embedder) -> DenseIndex
 
 
 @cache
+def load_embedder() -> Embedder:
+    """Model pencarian dimuat sekali saja, juga kalau beberapa versi dipakai bersamaan."""
+    return Embedder()
+
+
+@cache
 def load_retriever(version: config.SearchVersion) -> Retriever:
-    """Memuat model dan indeks sekali saja, lalu dipakai bersama oleh semua sistem."""
+    """Memuat indeks sekali saja, lalu dipakai bersama oleh semua sistem."""
     folder = index_folder(version)
     if not folder.exists():
         raise MissingIndexError(f"Indeks {version.name} belum ada. Jalankan: python scripts/build_index.py --versi {version.name}")
     index = DenseIndex.load(folder)
-    retriever = (HybridRetriever if version.hybrid else DenseRetriever)(Embedder(), index)
+    retriever = (HybridRetriever if version.hybrid else DenseRetriever)(load_embedder(), index)
     if version.join_neighbors:
         retriever = JoiningRetriever(retriever, index.chunks)
     return WholeDocumentRetriever(retriever, index.chunks, product_names()) if version.whole_documents else retriever

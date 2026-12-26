@@ -15,8 +15,8 @@ from src.llm import GeminiClient
 from src.numeric import CITATION_MARK
 from src.systems import QuestionAnswerer, load_system
 
-MODES = {"rag": "rag_math", "agen": "agent"}      # versi terbaik dari tiap jenis, lihat notebook 03
-LLM_ATTEMPTS = 2                                  # ada orang yang menunggu, jadi jangan mencoba terlalu lama
+MODES = {"rag": "rag_full_document", "agen": "agent"}      # versi terbaik dari tiap jenis, lihat notebook 03 dan 04
+LLM_ATTEMPTS = 2                                           # ada orang yang menunggu, jadi jangan mencoba terlalu lama
 COMMON_WORDS = {"Bank", "Indonesia", "Life", "Syariah"}        # tidak cukup untuk mengenali perusahaannya
 
 STEP_NAMES = {

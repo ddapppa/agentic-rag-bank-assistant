@@ -37,13 +37,13 @@ jobs:
         # PDF asli tidak disimpan di repo, dan kunci API tidak dibutuhkan untuk menyalakan aplikasi.
         run: |
           mkdir -p data/processed
-          echo '{"doc_id": "bca-tahapan", "halaman": 1, "teks": "Dokumen karangan untuk uji otomatis. Biaya contoh Rp1.000 per bulan."}' > data/processed/pages.jsonl
+          echo '{"doc_id": "bca-tahapan", "halaman": 1, "teks": "Dokumen karangan. Biaya contoh Rp1.000 per bulan.", "teks_layout": "Dokumen karangan. Biaya contoh | Rp1.000 per bulan."}' > data/processed/pages.jsonl
           chmod -R a+rwX data
           echo "GEMINI_API_KEY=bukan-kunci-asli" > .env
       - name: Build the image and the search index
         run: |
           docker compose build
-          docker compose run --rm app python scripts/build_index.py --versi improved
+          docker compose run --rm app python scripts/build_index.py
       - name: Start the app
         run: |
           docker compose up --detach
