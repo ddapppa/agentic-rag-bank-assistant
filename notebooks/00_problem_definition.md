@@ -86,7 +86,7 @@ Semua versi diuji dengan soal yang sama:
 7. RAG nomor 6 yang halamannya dibaca per sel tabel dan per kolom (`rag_layout`).
 8. RAG nomor 7 yang membaca seluruh dokumen dari produk yang disebut di pertanyaan (`rag_full_document`).
 
-Nomor 6 sampai 8 sejauh ini baru diuji pencariannya. Kalau agen ternyata tidak lebih baik, hasil itu tetap dilaporkan.
+Untuk nomor 6 hanya pencariannya yang diuji. Kalau agen ternyata tidak lebih baik, hasil itu tetap dilaporkan.
 
 ## Rencana uji jawaban berikutnya
 Ditulis 25 Desember 2026, sebelum satu pun jawaban dari nomor 6 sampai 8 diminta. Rencana sebelumnya, membandingkan nomor 3
@@ -115,6 +115,13 @@ kemampuan sistem adalah hasil di soal baru**, tercapai atau tidak targetnya.
   Bank Raya. Di Q36 angkanya bahkan diambil dari produk yang salah, dan hanya kebetulan sama. Sejak itu, produk yang namanya
   tertulis lengkap di pertanyaan didahulukan. Hasilnya: 48 jawaban benar dan 46 halaman tepat. **Versi ini dikunci sebelum
   menjawab satu pun soal baru.**
+- **Langkah 3.** Nomor 8 benar di **48 dari 50 soal baru (96%)**, jadi targetnya tercapai. Nomor 3 benar di 43. Keduanya menolak
+  10 dari 10 soal. Selisihnya belum terbukti nyata dari 50 soal ini saja (6 membaik, 1 memburuk, nilai p 0,125). Syarat untuk
+  dipakai di aplikasi terpenuhi, dan sejak itu aplikasi memakai nomor 8.
+- **Langkah 4.** Dengan bahasa sehari-hari, nomor 8 benar di 47 dari 48 soal dan nomor 3 di 36. Agen belum diuji.
+
+Di langkah 3 dan 4, lima jawaban yang dinilai benar oleh program ternyata salah setelah dibaca. Semua angka di atas sudah memakai
+koreksi itu. Pembahasannya ada di notebook 04.
 
 Agen masih memakai pencarian nomor 2. Kalau versi terpilih mengalahkannya, itu belum berarti RAG lebih baik daripada agen, karena
 bacaan keduanya berbeda.

@@ -2,7 +2,7 @@
 
 # Agentic RAG Assistant for Indonesian Bank and Insurance Documents
 
-**A chat assistant that answers questions about Indonesian bank and insurance products only from official documents, links to the exact page, and refuses when the answer is not there. Does an agent do this better than plain RAG? Measured on 60 questions: not so far.**
+**A chat assistant that answers questions about Indonesian bank and insurance products only from official documents, links to the exact page, and refuses when the answer is not there. In the final test it answered 48 of 50 new questions correctly. Does an agent do this better than plain RAG? Not so far.**
 
 ![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-app-009688?logo=fastapi&logoColor=white)
@@ -16,18 +16,18 @@
 
 <div align="center">
 <img src="reports/figures/demo.gif" alt="Demo: a fee question, a comparison of three mortgages, a fee calculation, a refused request for advice, and the monitoring page" width="90%">
-<br><sub>Local demo (interface in Indonesian): fee question → comparison of three mortgages → calculation → refused request for advice → monitoring page.</sub>
+<br><sub>Local demo (interface in Indonesian, recorded with the previous version): fee question → comparison of three mortgages → calculation → refused request for advice → monitoring page.</sub>
 </div>
 
 ---
 
 ## Highlights
 
-- **From 21 to 42 correct answers out of 48.** Better search brought 15 of them, one extra line in the prompt the other 6.
-- **All 12 questions that should be refused were refused**, by every version. They ask for facts that are not in the documents or for personal financial advice.
-- **The agent did not beat plain RAG:** 41 vs. 42 correct answers, with twice the answer time and 2.6 times the input tokens.
+- **48 of 50 new questions answered correctly (96%).** The target of 92% was set before the test. All 10 questions that the documents cannot answer were refused.
+- **Same small model, better reading.** On the first 48 questions, correct answers went from 21 to 48 with the same LLM. What changed is what it reads, plus one line in the prompt that lets it calculate.
+- **The agent did not beat plain RAG:** 41 vs. 42 correct answers with the same search, with twice the answer time and 2.6 times the input tokens.
 - **The simplest search improvement mattered most.** Writing the product name at the start of every text chunk raised the number of questions with complete evidence from 20 to 35.
-- **Everyday wording is a weak spot.** When the same questions are asked without the documents' own terms, the search finds complete evidence for 39 questions instead of 44. A newer search version closes this gap; its answers have not been tested yet ([details](#5-what-nearly-went-wrong)).
+- **Everyday wording hardly matters any more.** When the same questions are asked without the documents' own terms, the current version still answers 47 of 48 correctly. The previous one fell from 42 to 36 ([details](#5-what-nearly-went-wrong)).
 - **Free to run:** Gemini's free tier for the answers, a small search model on the CPU for everything else.
 
 ---
@@ -47,17 +47,18 @@ The PDFs belong to their publishers and are **not** included. [`data/documents.c
 ## 3. How It Works
 
 ```
-24 PDFs ─► text per page ─► 1,164 chunks, each starting with the company and product name
-                                        │
-Question ─► hide personal data ─► hybrid search: meaning (E5 embeddings + FAISS) and exact words (BM25)
-                                        │
-            ┌───────────────────────────┴───────────────────────────┐
+24 PDFs ─► text per page ─► chunks, each starting with the company and product name ─► search index:
+                                                meaning (E5 embeddings + FAISS) and exact words (BM25)
+
+Question ─► hide personal data
+                        │
+            ┌───────────┴───────────────────────────────────────────┐
             ▼                                                       ▼
      RAG (default)                                                Agent
-     one search, 20 chunks,                          Gemini picks the tools itself: search,
-     Gemini answers or refuses                       compare products, calculator, answer, refuse
-            │                                                       │
-            │                                        Code checks every answer: was there a search,
+     Is a product or company named?                  Gemini picks the tools itself: search,
+     Yes: read its whole documents.                  compare products, calculator, answer, refuse
+     No: search and read 40 chunks.                                 │
+     Gemini answers or refuses                       Code checks every answer: was there a search,
             │                                        is there a source, does every number come from
             │                                        the question, a quote or the calculator?
             └───────────────────────────┬───────────────────────────┘
@@ -69,29 +70,53 @@ An answer from the agent that fails a check is sent back to be corrected. If non
 
 ## 4. Results
 
-The 60 questions were written before the system was built: 48 can be answered from the documents and 12 must be refused. Every version answered each question once, with the same model (`gemini-3.5-flash-lite`).
+### Final test: 60 new questions
 
-**The questions and answer keys were written and checked by an AI assistant (Claude) that read the PDF pages. No human has verified them yet.**
+50 of these questions can be answered from the documents and 10 must be refused. They are in everyday Indonesian and were written after the first versions had been tested. The version, the target (46 of 50) and the order of the tests were fixed before the model answered any of them; only the search had been measured on them earlier (section 5). Both versions answered each question once, with the same model (`gemini-3.5-flash-lite`).
 
-| | Basic RAG | Better search | **Better search, may calculate** | Agent, unlimited searches | Agent, at most 2 searches |
-|---|---|---|---|---|---|
-| **Correct answers** (of 48) | 21 | 36 | **42** | 40 | 41 |
-| Facts (of 31) | 19 | 28 | 28 | 27 | 28 |
-| Calculations (of 7) | 1 | 0 | 6 | 5 | 6 |
-| Comparisons (of 10) | 1 | 8 | 8 | 8 | 7 |
-| Correct page cited (of 48) | 22 | 45 | 46 | 43 | 45 |
-| Unanswerable questions refused (of 12) | 12 | 12 | 12 | 12 | 12 |
-| Answerable questions wrongly refused (of 48) | 22 | 3 | 1 | 3 | 1 |
-| Median answer time | 1.0 s | 1.2 s | 1.1 s | 2.8 s | 2.3 s |
-| LLM calls per question | 1.0 | 1.0 | 1.0 | 3.0 | 2.4 |
-| Input tokens per question | 1,409 | 2,635 | 2,678 | 9,941 | 7,020 |
+**The questions and answer keys were written and checked by an AI assistant (Claude) that read the PDF pages. It also read all answers and corrected the scores. No human has verified this work yet.**
+
+| | Previous version | **Whole documents, now in the app** |
+|---|---|---|
+| **Correct answers** (of 50) | 43 (86%) | **48 (96%)** |
+| Facts (of 38) | 35 | 38 |
+| Comparisons (of 12) | 8 | 10 |
+| Unanswerable questions refused (of 10) | 10 | 10 |
+| Answerable questions wrongly refused (of 50) | 4 | 1 |
+| Median answer time | 1.1 s | 1.0 s |
+| Input tokens per question | 2,653 | 6,144 |
+
+- **The target was reached, but 50 questions are few.** With other questions of the same kind, the score would most likely be between 87% and 99% (95% confidence interval).
+- **These questions alone do not prove the gain over the previous version:** 6 became correct and 1 became wrong (McNemar test, p = 0.125). The first set of questions points the same way: from 42 to 48 of 48 (p = 0.03), and from 36 to 47 in everyday wording (p = 0.003).
+- **Both mistakes are in comparisons.** One answer gives the fee for a lost passbook as the fee for a lost card, because the table has no lines between its rows. The other takes a comparison of two amounts for a request for advice and refuses. Both were left as they are: a system that is changed after seeing the test can no longer be judged by it.
+
+<p align="center"><img src="reports/figures/final_test.png" alt="Correct answers of the previous and the current version on three groups of questions" width="85%"></p>
+
+### Step by step: the first 60 questions
+
+These questions were written before the system was built: 48 can be answered and 12 must be refused. They were also used to find and fix mistakes, so the scores of the later versions are too optimistic.
+
+| | Basic RAG | Better search | Better search, may calculate | Agent, unlimited searches | Agent, at most 2 searches | **Whole documents** |
+|---|---|---|---|---|---|---|
+| **Correct answers** (of 48) | 21 | 36 | 42 | 40 | 41 | **48** |
+| Facts (of 31) | 19 | 28 | 28 | 27 | 28 | 31 |
+| Calculations (of 7) | 1 | 0 | 6 | 5 | 6 | 7 |
+| Comparisons (of 10) | 1 | 8 | 8 | 8 | 7 | 10 |
+| Correct page cited (of 48) | 22 | 45 | 46 | 43 | 45 | 46 |
+| Unanswerable questions refused (of 12) | 12 | 12 | 12 | 12 | 12 | 12 |
+| Answerable questions wrongly refused (of 48) | 22 | 3 | 1 | 3 | 1 | 0 |
+| Median answer time | 1.0 s | 1.2 s | 1.1 s | 2.8 s | 2.3 s | 1.2 s |
+| LLM calls per question | 1.0 | 1.0 | 1.0 | 3.0 | 2.4 | 1.0 |
+| Input tokens per question | 1,409 | 2,635 | 2,678 | 9,941 | 7,020 | 6,166 |
+
+"Better search, may calculate" is the previous version in the final test.
 
 - **Better search is a clear gain:** 16 questions became correct and 1 became wrong (McNemar test, p < 0.001).
 - **Allowing calculations fixed 6 more questions** and broke none (p = 0.03).
-- **RAG and the agent are tied:** the agent was better on 3 questions and worse on 4 (p = 1.00). RAG is the default in the app because it is just as accurate, faster and cheaper.
+- **With the same search, RAG and the agent are tied:** the agent was better on 3 questions and worse on 4 (p = 1.00). RAG is the default in the app because it was just as accurate, faster and cheaper. The agent still uses the older search, so its score cannot be compared with the last column.
 - **No invented numbers were found.** A program checked every number in the answers against the quotes. Calculation questions are not part of this check, because their results are new numbers by design.
 
-<p align="center"><img src="reports/figures/rag_vs_agent.png" alt="Correct answers and median answer time of the five versions" width="90%"></p>
+<p align="center"><img src="reports/figures/rag_vs_agent.png" alt="Correct answers and median answer time of the first five versions" width="90%"></p>
 
 ## 5. What Nearly Went Wrong
 
@@ -99,22 +124,24 @@ The 60 questions were written before the system was built: 48 can be answered fr
 
 **2. An agent that kept looking for what it already had.** The first agent repeated its search on 17 questions, although the first search had already returned all the evidence for 12 of them. A limit of two searches and a short reminder made it faster and saved 29% of the input tokens.
 
-**3. Questions that sound like the documents.** The questions were written while reading the documents, so they use the same terms. All of them were therefore rewritten in everyday Indonesian, and the rewriting was finished before the first measurement. "Endorsement fee", for example, became "the fee to change my data". The search then finds complete evidence for 39 instead of 44 questions, and for only 4 instead of 8 of the 10 comparisons. How this affects the final answers, and whether the agent copes better, has not been tested yet.
+**3. Questions that sound like the documents.** The first questions were written while reading the documents, so they use the same terms. All of them were therefore rewritten in everyday Indonesian, and the rewriting was finished before the first measurement. "Endorsement fee", for example, became "the fee to change my data". The previous version then answered only 36 instead of 42 questions correctly, and only 2 instead of 8 of the 10 comparisons.
 
-Three newer search versions were then measured on 50 new everyday questions that played no part in choosing any setting:
+Three newer search versions were built to close this gap and measured on the 50 new questions, which played no part in designing them:
 
 | Search version | Complete evidence (of 50) | Text per question |
 |---|---|---|
-| `improved`, used in the results above | 43 | 6,900 characters |
+| `improved`: 20 chunks, used by the previous version and the agent | 43 | 6,900 characters |
 | `joined`: reads twice as many chunks and puts neighbours back together | 46 | 13,900 |
 | `layout`: the same, but tables and columns are read cell by cell | 48 | 13,900 |
-| `full_document`: reads the whole document of every product named in the question | **50** | 21,000 |
+| `full_document`: reads the whole document of every product named in the question | **50** | 20,100 |
 
-The step from 43 to 50 is unlikely to be chance (McNemar test, p = 0.016). But complete evidence does not guarantee a correct answer, so a newer version will only replace the current search if the final answers improve as well. That test is still to come.
+The step from 43 to 50 is unlikely to be chance (McNemar test, p = 0.016). But complete evidence does not guarantee a correct answer, so the app only switched after the final test had also shown better answers.
 
-**4. Answers that only look right.** The scoring program compares numbers and key words. Reading the answers showed that 4 of those marked correct were wrong, two of them from the agent. The corrections and reasons are in [`data/eval/answer_reviews.csv`](data/eval/answer_reviews.csv).
+**4. Answers that only look right.** The scoring program compares numbers and key words. Reading the answers showed that 9 of those marked correct were wrong, in old and new versions alike. In the final test this took one point from the current version and two from the previous one. The corrections and reasons are in [`data/eval/answer_reviews.csv`](data/eval/answer_reviews.csv).
 
-**5. Text that is not where it seems to be.** Two PDFs store text of the neighbouring page outside the visible area, which would have led to wrong page numbers. That text is now removed. A normal PDF reader also mixes neighbouring columns: the agent took a footnote about cash withdrawals for a condition of the late payment fee and got two questions wrong. [`src/layout.py`](src/layout.py) now rebuilds each page from the position of its words and table lines. Only the `layout` and `full_document` versions use it, so the results in section 4 still contain these mistakes.
+**5. Text that is not where it seems to be.** Two PDFs store text of the neighbouring page outside the visible area, which would have led to wrong page numbers. That text is now removed. A normal PDF reader also mixes neighbouring columns: the agent took a footnote about cash withdrawals for a condition of the late payment fee and got two questions wrong. [`src/layout.py`](src/layout.py) now rebuilds each page from the position of its words and table lines. Only the `layout` and `full_document` versions use it, so the results of the older versions and the agent still contain these mistakes.
+
+**6. The right number from the wrong product.** Asked about the fee for closing a Tabungan Raya account, the `full_document` version read the fee of Tabungan Kerjasama, another savings product of the same bank. The answer counted as correct, because both fees happen to be Rp0. Only the cited page gave it away. A product whose full name is in the question now comes first. This was fixed before the final test.
 
 ## 6. App and Monitoring
 
@@ -129,8 +156,9 @@ The tests use a fake LLM that deliberately answers without evidence, so they nee
 
 ## 7. Limitations
 
-- **Few questions, asked once each.** Differences of a few answers may be chance. The questions still need to be checked by a human.
-- **The settings were chosen with the same questions** that produced the results, so the numbers may be slightly optimistic. On 50 new questions, written later by the same AI assistant in everyday Indonesian, the search finds complete evidence for 86% instead of 92%. Answers to the new questions have not been tested yet.
+- **Few questions, asked once each.** Differences of a few answers may be chance. The questions, keys and corrected scores still need to be checked by a human.
+- **Every answerable test question names a product or company.** Without a name, the assistant falls back to the `layout` search, which was right on 47 of the first 48 questions. Questions without a name have not been tested.
+- **Reading whole documents works because they are short,** 2 to 13 pages. Long documents would need another approach.
 - **Only one small model was tested.** A larger one may use its tools better.
 - **Tables stored as pictures cannot be read**, for example the fee tables of the CIMB Niaga cards.
 - **Documents were downloaded on 25 December 2026.** Fees and interest rates change.
@@ -153,7 +181,7 @@ This is a learning project. It is not financial advice and is not affiliated wit
 │   ├── llm.py                # Connection to Gemini (replaceable), quota and retries
 │   └── ...                   # Calculator, number reading, scoring
 ├── scripts/              # Download, build the index, run the evaluations
-├── notebooks/            # Problem definition, baseline, search improvements, agent (Indonesian)
+├── notebooks/            # Problem definition, baseline, search improvements, agent, final test (Indonesian)
 ├── data/                 # Document list and test questions; PDFs are not versioned
 ├── reports/              # Result tables and figures
 ├── tests/
@@ -191,7 +219,7 @@ docker compose up
 
 The app opens at http://127.0.0.1:8000.
 
-To run the tests: `pip install -r requirements-dev.txt`, then `pytest`. To repeat an evaluation: `python scripts/evaluate_answers.py --sistem rag_math`. The free tier allows 500 requests per day (December 2026); answers are saved, so an interrupted evaluation continues where it stopped.
+To run the tests: `pip install -r requirements-dev.txt`, then `pytest`. To repeat an evaluation: `python scripts/evaluate_answers.py --sistem rag_full_document --soal-baru`. The free tier allows 500 requests per day (December 2026); answers are saved, so an interrupted evaluation continues where it stopped.
 
 ## 10. Tech Stack
 
@@ -203,6 +231,7 @@ Python · Gemini API (function calling, structured output) · sentence-transform
 - [`01_baseline_rag.ipynb`](notebooks/01_baseline_rag.ipynb): the basic version and why it fails
 - [`02_improve_retrieval.ipynb`](notebooks/02_improve_retrieval.ipynb): search experiments and everyday wording
 - [`03_agent.ipynb`](notebooks/03_agent.ipynb): the agent, step by step, and the comparison with RAG
+- [`04_final_test.ipynb`](notebooks/04_final_test.ipynb): the final test on new questions and everyday wording
 
 ## License
 
