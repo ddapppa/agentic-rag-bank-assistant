@@ -23,9 +23,9 @@ from src.llm import EmptyResponseError, LLMUnavailableError
 APP_DIR = Path(__file__).resolve().parent
 
 EXAMPLES = [
-    "Berapa biaya penutupan rekening Tahapan BCA?",
-    "Bandingkan jangka waktu (tenor) maksimal KPR Kendali OCBC, KPR Bank Shinhan, dan KPR J Trust Bank.",
-    "Berapa biaya provisi KPR Kendali OCBC untuk pinjaman Rp500 juta dengan tenor 15 tahun?",
+    "Telat bayar kartu kredit BCA kena denda berapa?",
+    "Kalau mau tutup rekening, lebih murah di Tahapan BCA atau Tabungan Raya?",
+    "Pinjam Rp500 juta lewat KPR Kendali OCBC dan dicicil 15 tahun, biaya provisinya jadi berapa rupiah?",
     "KPR mana yang paling bagus untuk saya?",
 ]
 

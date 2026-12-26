@@ -2,7 +2,7 @@
 
 # Agentic RAG Assistant for Indonesian Bank and Insurance Documents
 
-**A chat assistant that answers questions about Indonesian bank and insurance products only from official documents, links to the exact page, and refuses when the answer is not there. In the final test it answered 48 of 50 new questions correctly. Does an agent do this better than plain RAG? Not so far.**
+**A chat assistant that answers questions about Indonesian bank and insurance products only from official documents, links to the source page, and refuses when the answer is not there. In the final test it answered 48 of 50 new questions correctly. Does an agent do this better than plain RAG? Not so far.**
 
 ![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-app-009688?logo=fastapi&logoColor=white)
@@ -15,8 +15,8 @@
 </div>
 
 <div align="center">
-<img src="reports/figures/demo.gif" alt="Demo: a fee question, a comparison of three mortgages, a fee calculation, a refused request for advice, and the monitoring page" width="90%">
-<br><sub>Local demo (interface in Indonesian, recorded with the previous version): fee question → comparison of three mortgages → calculation → refused request for advice → monitoring page.</sub>
+<img src="reports/figures/demo.gif" alt="Demo: a fee question, a comparison of two savings accounts, a fee calculation, a refused request for advice, and the monitoring page" width="90%">
+<br><sub>Local demo in Indonesian, with the real answer times: late payment fee → which savings account is cheaper to close → loan fee calculated by the agent → refused request for advice → monitoring page.</sub>
 </div>
 
 ---
@@ -83,12 +83,14 @@ An answer from the agent that fails a check is sent back to be corrected. If non
 | Comparisons (of 12) | 8 | 10 |
 | Unanswerable questions refused (of 10) | 10 | 10 |
 | Answerable questions wrongly refused (of 50) | 4 | 1 |
+| Correct page cited (of 50) | 40 | 43 |
 | Median answer time | 1.1 s | 1.0 s |
 | Input tokens per question | 2,653 | 6,144 |
 
 - **The target was reached, but 50 questions are few.** With other questions of the same kind, the score would most likely be between 87% and 99% (95% confidence interval).
 - **These questions alone do not prove the gain over the previous version:** 6 became correct and 1 became wrong (McNemar test, p = 0.125). The first set of questions points the same way: from 42 to 48 of 48 (p = 0.03), and from 36 to 47 in everyday wording (p = 0.003).
 - **Both mistakes are in comparisons.** One answer gives the fee for a lost passbook as the fee for a lost card, because the table has no lines between its rows. The other takes a comparison of two amounts for a request for advice and refuses. Both were left as they are: a system that is changed after seeing the test can no longer be judged by it.
+- **The cited page is not always exact.** 49 of the 50 answers name every page that is needed, but 6 of them also name an extra page that was not needed. On one of the first questions, the longest term of three mortgages, the numbers are right but the link for J Trust Bank leads to page 1 instead of page 2.
 
 <p align="center"><img src="reports/figures/final_test.png" alt="Correct answers of the previous and the current version on three groups of questions" width="85%"></p>
 
