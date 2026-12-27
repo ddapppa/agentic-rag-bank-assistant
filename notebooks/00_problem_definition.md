@@ -126,6 +126,21 @@ koreksi itu. Pembahasannya ada di notebook 04.
 Agen masih memakai pencarian nomor 2. Kalau versi terpilih mengalahkannya, itu belum berarti RAG lebih baik daripada agen, karena
 bacaan keduanya berbeda.
 
+## Uji tambahan untuk agen
+Ditulis 27 Desember 2026, sebelum agen (nomor 5) menjawab satu pun soal baru.
+
+Dengan bahasa sehari-hari, agen benar di 8 dari 10 soal perbandingan dan nomor 3 hanya di 2. Soalnya cuma 10, dan kelompok ini
+dilihat terpisah setelah hasilnya keluar. Di 12 soal perbandingan yang baru, nomor 3 justru benar di 8. Karena itu agen juga
+menjawab 60 soal baru, masing-masing satu kali, tanpa ada yang diubah.
+
+- **Pembandingnya nomor 3**, karena model dan pencariannya sama.
+- **Ukuran utamanya jawaban benar dari 50 soal baru**, diperiksa dengan uji McNemar. Agen disebut lebih baik hanya kalau jawaban
+  benarnya lebih banyak dan nilai p-nya di bawah 0,05.
+- **Untuk 12 soal perbandingan, batasnya selisih 2 soal.** Keunggulan agen disebut bertahan kalau ia benar di 10 soal atau lebih,
+  tidak terlihat lagi kalau 7 sampai 9, dan berbalik kalau 6 atau kurang.
+- Semua jawabannya dibaca, dan nilainya dikoreksi dengan aturan yang sama seperti versi lain.
+- Hasilnya dilaporkan apa pun jadinya. Aplikasinya tetap memakai nomor 8.
+
 ## Batasan
 - Asisten ini bukan penasihat keuangan. Ia boleh membandingkan fakta, tetapi tidak menyarankan
   produk mana yang sebaiknya dibeli.
