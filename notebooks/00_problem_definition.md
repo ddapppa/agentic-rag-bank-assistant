@@ -118,10 +118,11 @@ kemampuan sistem adalah hasil di soal baru**, tercapai atau tidak targetnya.
 - **Langkah 3.** Nomor 8 benar di **48 dari 50 soal baru (96%)**, jadi targetnya tercapai. Nomor 3 benar di 43. Keduanya menolak
   10 dari 10 soal. Selisihnya belum terbukti nyata dari 50 soal ini saja (6 membaik, 1 memburuk, nilai p 0,125). Syarat untuk
   dipakai di aplikasi terpenuhi, dan sejak itu aplikasi memakai nomor 8.
-- **Langkah 4.** Dengan bahasa sehari-hari, nomor 8 benar di 47 dari 48 soal dan nomor 3 di 36. Agen belum diuji.
+- **Langkah 4.** Dengan bahasa sehari-hari, nomor 8 benar di 47 dari 48 soal dan nomor 3 di 36. Agen (nomor 5) menyusul
+  tanggal 27 Desember dan benar di 39. Selisihnya dengan nomor 3 belum terbukti nyata (nilai p 0,51).
 
-Di langkah 3 dan 4, lima jawaban yang dinilai benar oleh program ternyata salah setelah dibaca. Semua angka di atas sudah memakai
-koreksi itu. Pembahasannya ada di notebook 04.
+Di langkah 3 dan 4, tujuh jawaban yang dinilai benar oleh program ternyata salah setelah dibaca. Semua angka di atas sudah
+memakai koreksi itu. Pembahasannya ada di notebook 04, dan untuk agen di notebook 03.
 
 Agen masih memakai pencarian nomor 2. Kalau versi terpilih mengalahkannya, itu belum berarti RAG lebih baik daripada agen, karena
 bacaan keduanya berbeda.
@@ -140,6 +141,11 @@ menjawab 60 soal baru, masing-masing satu kali, tanpa ada yang diubah.
   tidak terlihat lagi kalau 7 sampai 9, dan berbalik kalau 6 atau kurang.
 - Semua jawabannya dibaca, dan nilainya dikoreksi dengan aturan yang sama seperti versi lain.
 - Hasilnya dilaporkan apa pun jadinya. Aplikasinya tetap memakai nomor 8.
+
+**Hasilnya:** agen benar di 46 dari 50 soal baru dan nomor 3 di 43 (4 membaik, 1 memburuk, nilai p 0,375). Jadi agen tidak
+disebut lebih baik secara keseluruhan. Di 12 soal perbandingan, agen benar di 11 dan nomor 3 di 8, jadi keunggulannya di sana
+bertahan. Agen menolak 10 dari 10 soal. Semua jawabannya dibaca, dan tidak ada nilai dari program yang perlu dikoreksi.
+Pembahasannya ada di notebook 03.
 
 ## Batasan
 - Asisten ini bukan penasihat keuangan. Ia boleh membandingkan fakta, tetapi tidak menyarankan

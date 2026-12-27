@@ -2,7 +2,7 @@
 
 # Agentic RAG Assistant for Indonesian Bank and Insurance Documents
 
-**A chat assistant that answers questions about Indonesian bank and insurance products only from official documents, links to the source page, and refuses when the answer is not there. In the final test it answered 48 of 50 new questions correctly. Does an agent do this better than plain RAG? Not so far.**
+**A chat assistant that answers questions about Indonesian bank and insurance products only from official documents, links to the source page, and refuses when the answer is not there. In the final test it answered 48 of 50 new questions correctly. Does an agent do this better than plain RAG? With the same search, only when comparing products.**
 
 ![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-app-009688?logo=fastapi&logoColor=white)
@@ -25,7 +25,7 @@
 
 - **48 of 50 new questions answered correctly (96%).** The target of 92% was set before the test. All 10 questions that the documents cannot answer were refused.
 - **Same small model, better reading.** On the first 48 questions, correct answers went from 21 to 48 with the same LLM. What changed is what it reads, plus one line in the prompt that lets it calculate.
-- **The agent did not beat plain RAG:** 41 vs. 42 correct answers with the same search, with twice the answer time and 2.6 times the input tokens.
+- **The agent helped only when comparing products.** With the same search and everyday wording, it got 19 vs. 10 of 22 comparisons right. Overall it was not clearly better than plain RAG (46 vs. 43 of 50 new questions) and took three times as long. Reading whole documents, without an agent, got 20 comparisons right.
 - **The simplest search improvement mattered most.** Writing the product name at the start of every text chunk raised the number of questions with complete evidence from 20 to 35.
 - **Everyday wording hardly matters any more.** When the same questions are asked without the documents' own terms, the current version still answers 47 of 48 correctly. The previous one fell from 42 to 36 ([details](#5-what-nearly-went-wrong)).
 - **Free to run:** Gemini's free tier for the answers, a small search model on the CPU for everything else.
@@ -115,10 +115,29 @@ These questions were written before the system was built: 48 can be answered and
 
 - **Better search is a clear gain:** 16 questions became correct and 1 became wrong (McNemar test, p < 0.001).
 - **Allowing calculations fixed 6 more questions** and broke none (p = 0.03).
-- **With the same search, RAG and the agent are tied:** the agent was better on 3 questions and worse on 4 (p = 1.00). RAG is the default in the app because it was just as accurate, faster and cheaper. The agent still uses the older search, so its score cannot be compared with the last column.
+- **With the same search, RAG and the agent are tied on these questions:** the agent was better on 3 questions and worse on 4 (p = 1.00). RAG is the default in the app because it was just as accurate, faster and cheaper. The agent still uses the older search, so its score cannot be compared with the last column.
 - **No invented numbers were found.** A program checked every number in the answers against the quotes. Calculation questions are not part of this check, because their results are new numbers by design.
 
 <p align="center"><img src="reports/figures/rag_vs_agent.png" alt="Correct answers and median answer time of the first five versions" width="90%"></p>
+
+### Plain RAG or an agent?
+
+The agent and the previous version use the same search, so they can be compared directly. Both also answered questions in everyday Indonesian: the first 60, reworded ([why](#5-what-nearly-went-wrong)), and the 60 of the final test. The agent answered the last group a day after the final test, and the rules for judging it were written down first.
+
+| | Previous version (plain RAG) | Agent, same search | **Whole documents, now in the app** |
+|---|---|---|---|
+| **First questions, reworded:** correct (of 48) | 36 | 39 | **47** |
+| Comparisons among them (of 10) | 2 | 8 | 10 |
+| **New questions:** correct (of 50) | 43 | 46 | **48** |
+| Comparisons among them (of 12) | 8 | 11 | 10 |
+| Unanswerable questions refused (of 22) | 22 | 22 | 22 |
+| Median answer time | 1.0 s | 3.1 s | 0.9 s |
+| LLM calls per question | 1.0 | 2.3 | 1.0 |
+| Input tokens per question | 2,656 | 6,720 | 6,214 |
+
+- **Overall, the agent's lead may still be chance:** on the new questions, 4 answers became correct and 1 became wrong (McNemar test, p = 0.375).
+- **The agent is better at comparing products in everyday wording:** 9 comparisons became correct and none became wrong. This was first noticed in the reworded questions and held on the new ones (11 vs. 8 of 12), although 12 questions are too few to prove it on their own (p = 0.25). In 7 of the 9, plain RAG had missed part of the evidence: it searches once for all products, while the agent searches the documents of each product separately.
+- **Whole documents do the same without an agent.** The app recognizes the product names in the question and reads the documents of each product. That got 20 of the 22 comparisons right, against 19 for the agent, in a third of the time. An agent that also reads whole documents has not been tested.
 
 ## 5. What Nearly Went Wrong
 
@@ -126,7 +145,7 @@ These questions were written before the system was built: 48 can be answered and
 
 **2. An agent that kept looking for what it already had.** The first agent repeated its search on 17 questions, although the first search had already returned all the evidence for 12 of them. A limit of two searches and a short reminder made it faster and saved 29% of the input tokens.
 
-**3. Questions that sound like the documents.** The first questions were written while reading the documents, so they use the same terms. All of them were therefore rewritten in everyday Indonesian, and the rewriting was finished before the first measurement. "Endorsement fee", for example, became "the fee to change my data". The previous version then answered only 36 instead of 42 questions correctly, and only 2 instead of 8 of the 10 comparisons.
+**3. Questions that sound like the documents.** The first questions were written while reading the documents, so they use the same terms. All of them were therefore rewritten in everyday Indonesian, and the rewriting was finished before the first measurement. "Endorsement fee", for example, became "the fee to change my data". The previous version then answered only 36 instead of 42 questions correctly, and only 2 instead of 8 of the 10 comparisons. The agent, which writes its own search text, only went from 41 to 39.
 
 Three newer search versions were built to close this gap and measured on the 50 new questions, which played no part in designing them:
 
@@ -139,9 +158,9 @@ Three newer search versions were built to close this gap and measured on the 50 
 
 The step from 43 to 50 is unlikely to be chance (McNemar test, p = 0.016). But complete evidence does not guarantee a correct answer, so the app only switched after the final test had also shown better answers.
 
-**4. Answers that only look right.** The scoring program compares numbers and key words. Reading the answers showed that 9 of those marked correct were wrong, in old and new versions alike. In the final test this took one point from the current version and two from the previous one. The corrections and reasons are in [`data/eval/answer_reviews.csv`](data/eval/answer_reviews.csv).
+**4. Answers that only look right.** The scoring program compares numbers and key words. Reading the answers showed that 11 of those marked correct were wrong, in old and new versions alike. In the final test this took one point from the current version and two from the previous one. The corrections and reasons are in [`data/eval/answer_reviews.csv`](data/eval/answer_reviews.csv).
 
-**5. Text that is not where it seems to be.** Two PDFs store text of the neighbouring page outside the visible area, which would have led to wrong page numbers. That text is now removed. A normal PDF reader also mixes neighbouring columns: the agent took a footnote about cash withdrawals for a condition of the late payment fee and got two questions wrong. [`src/layout.py`](src/layout.py) now rebuilds each page from the position of its words and table lines. Only the `layout` and `full_document` versions use it, so the results of the older versions and the agent still contain these mistakes.
+**5. Text that is not where it seems to be.** Two PDFs store text of the neighbouring page outside the visible area, which would have led to wrong page numbers. That text is now removed. A normal PDF reader also mixes neighbouring columns: the agent took a footnote about cash withdrawals for a condition of the late payment fee and got two questions wrong, in both wordings. [`src/layout.py`](src/layout.py) now rebuilds each page from the position of its words and table lines. Only the `layout` and `full_document` versions use it, so the results of the older versions and the agent still contain these mistakes.
 
 **6. The right number from the wrong product.** Asked about the fee for closing a Tabungan Raya account, the `full_document` version read the fee of Tabungan Kerjasama, another savings product of the same bank. The answer counted as correct, because both fees happen to be Rp0. Only the cited page gave it away. A product whose full name is in the question now comes first. This was fixed before the final test.
 

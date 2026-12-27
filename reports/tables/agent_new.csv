@@ -1,0 +1,8 @@
+ukuran,jumlah,dari,persen,model
+Jawaban benar,46,50,92.0,gemini-3.5-flash-lite
+Jawaban benar: fakta,35,38,92.1,gemini-3.5-flash-lite
+Jawaban benar: perbandingan,11,12,91.7,gemini-3.5-flash-lite
+Sitasi benar,45,50,90.0,gemini-3.5-flash-lite
+Berhasil menolak,10,10,100.0,gemini-3.5-flash-lite
+Penolakan keliru,2,50,4.0,gemini-3.5-flash-lite
+Jawaban dengan angka tanpa dasar,0,48,0.0,gemini-3.5-flash-lite
