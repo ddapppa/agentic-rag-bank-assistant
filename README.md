@@ -15,8 +15,11 @@
 </div>
 
 <div align="center">
-<img src="reports/figures/demo.gif" alt="Demo: a fee question, a comparison of two savings accounts, a fee calculation, a refused request for advice, and the monitoring page" width="90%">
-<br><sub>Local demo in Indonesian, with the real answer times: late payment fee → which savings account is cheaper to close → loan fee calculated by the agent → refused request for advice → monitoring page.</sub>
+
+https://github.com/user-attachments/assets/eb72bdfa-9fd4-4fa3-9b4d-f3966a8121b6
+
+<sub>Local demo in Indonesian, with shortened waiting times: late payment fee → two products compared → loan fee calculated by the agent → refused request for advice → monitoring page.</sub>
+
 </div>
 
 ---
