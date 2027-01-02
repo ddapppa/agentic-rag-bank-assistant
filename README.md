@@ -16,9 +16,9 @@
 
 <div align="center">
 
-https://github.com/user-attachments/assets/eb72bdfa-9fd4-4fa3-9b4d-f3966a8121b6
+https://github.com/user-attachments/assets/008a0079-c046-4d61-b8c9-b5b48dac35fd
 
-<sub>Local demo in Indonesian, with shortened waiting times: late payment fee → two products compared → loan fee calculated by the agent → refused request for advice → monitoring page.</sub>
+<sub>Local demo in Indonesian with an English narrator and shortened waiting times: late payment fee → two products compared → loan fee calculated by the agent → refused request for advice → monitoring page.</sub>
 
 </div>
 
